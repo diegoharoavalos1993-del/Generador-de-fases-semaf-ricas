@@ -1,0 +1,3767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SemaforiLab Pro — Creado por Diego Haro Avalos | Diseño y Programación Semafórica</title>
+  <style>
+    :root {
+      --bg: #090e1a;
+      --bg-elevated: #0f172a;
+      --card: #131c31;
+      --card-hover: #18243e;
+      --border: #233252;
+      --border-strong: #334873;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #06b6d4;
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --input-bg: #0b1120;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --radius: 10px;
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --accent: #0891b2;
+      --ok: #16a34a;
+      --ok-soft: rgba(22, 163, 74, 0.10);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --input-bg: #f8fafc;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .app-header {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .brand-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proj-input {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      width: 240px;
+    }
+    .proj-input:focus, select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--card-hover); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--warn);
+    }
+    .btn-ok {
+      background: var(--ok-soft);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--ok);
+    }
+    .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+
+    select.ctrl-select {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+      display: grid;
+      grid-template-columns: 455px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    /* Left Panel: Guided Input Wizard */
+    .wizard-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 82px);
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 1180px) {
+      .wizard-panel { position: static; max-height: none; }
+    }
+
+    .wizard-header {
+      padding: 11px 14px 8px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .wizard-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wizard-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .wiz-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .wiz-tab {
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .wiz-tab:hover { color: var(--text); background: rgba(255,255,255,0.02); }
+    .wiz-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .wizard-body {
+      padding: 12px 13px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .wpanel { display: none; }
+    .wpanel.active { display: block; }
+
+    .wizard-footer {
+      padding: 9px 13px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Input Cards & Form Controls */
+    .sec-note {
+      background: var(--primary-soft);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .topo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .app-toggles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+    .app-tog {
+      padding: 6px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .app-tog.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .app-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 9px;
+    }
+    .app-card.inactive-card {
+      opacity: 0.42;
+      pointer-events: none;
+      display: none;
+    }
+    .app-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .dir-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .dir-N { background: #3b82f6; }
+    .dir-S { background: #8b5cf6; }
+    .dir-E { background: #ef4444; }
+    .dir-W { background: #f59e0b; }
+
+    .inp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .inp-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .inp-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .field input[type="number"], .field input[type="text"], .field select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-family: 'Consolas', 'SFMono-Regular', monospace;
+      font-weight: 600;
+    }
+    .field input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .unit { font-size: 9.5px; color: var(--text-dim); font-weight: 500; }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-row input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Right Dashboard */
+    .dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1350px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 900;
+      font-family: 'Consolas', 'SFMono-Regular', monospace;
+      margin-top: 3px;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* LOS Badges */
+    .los-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 17px;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .los-sm {
+      min-width: 24px;
+      height: 22px;
+      font-size: 12px;
+      border-radius: 5px;
+      padding: 0 5px;
+    }
+    .los-A { background: #16a34a; }
+    .los-B { background: #65a30d; }
+    .los-C { background: #ca8a04; }
+    .los-D { background: #ea580c; }
+    .los-E { background: #dc2626; }
+    .los-F { background: #991b1b; outline: 2px solid #ef4444; }
+
+    /* Diagnostic Banner */
+    .diag-banner {
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .diag-ok { background: var(--ok-soft); border-color: rgba(34, 197, 94, 0.4); }
+    .diag-warn { background: var(--warn-soft); border-color: rgba(245, 158, 11, 0.45); }
+    .diag-crit { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.55); }
+
+    /* Output Tabs & Panels */
+    .out-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .out-tab {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .out-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .out-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .opanel { display: none; }
+    .opanel.active { display: flex; flex-direction: column; gap: 14px; }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .design-top-grid {
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .design-top-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Phase Cards */
+    .phase-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+    }
+    .phase-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .phase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .phase-svg-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0b1322;
+      border-radius: 7px;
+      padding: 6px;
+      border: 1px solid #1e293b;
+    }
+    .phase-times {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .pt-box {
+      padding: 4px 3px;
+      border-radius: 6px;
+      font-family: 'Consolas', monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .pt-g { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .pt-a { background: rgba(234, 179, 8, 0.16); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.35); }
+    .pt-r { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    body.light-mode .pt-g { color: #15803d; }
+    body.light-mode .pt-a { color: #a16207; }
+    body.light-mode .pt-r { color: #b91c1c; }
+
+    /* Timing Bar Chart */
+    .timing-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) 90px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    @media (max-width: 720px) {
+      .timing-row { grid-template-columns: 1fr; gap: 3px; }
+    }
+    .timing-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .timing-track {
+      height: 26px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+    }
+    .t-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-family: 'Consolas', monospace;
+      font-weight: 800;
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .t-green { background: linear-gradient(180deg, #22c55e, #16a34a); }
+    .t-amber { background: linear-gradient(180deg, #facc15, #ca8a04); color: #111827; }
+    .t-allred {
+      background: repeating-linear-gradient(45deg, #dc2626, #dc2626 5px, #991b1b 5px, #991b1b 10px);
+    }
+    .t-red { background: rgba(220, 38, 38, 0.25); color: var(--text-muted); font-weight: 600; }
+    .t-walk { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+    .t-fdw {
+      background: repeating-linear-gradient(-45deg, #f97316, #f97316 5px, #c2410c 5px, #c2410c 10px);
+    }
+
+    /* Engineering Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.eng-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.eng-table th, table.eng-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    table.eng-table th:first-child, table.eng-table td:first-child,
+    table.eng-table th.txt-left, table.eng-table td.txt-left {
+      text-align: left;
+    }
+    table.eng-table th {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.eng-table tr:hover td { background: rgba(59, 130, 246, 0.05); }
+    table.eng-table tr.crit-row td { background: rgba(59, 130, 246, 0.09); }
+    table.eng-table tr.subtot-row td {
+      background: var(--bg-elevated);
+      font-weight: 800;
+      border-top: 1.5px solid var(--border-strong);
+    }
+    .mono { font-family: 'Consolas', 'SFMono-Regular', monospace; }
+
+    /* Alternative Cards */
+    .alt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 11px;
+    }
+    .alt-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    .alt-card.best-alt {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.28);
+    }
+
+    /* Math Step-by-Step Blocks */
+    .math-step {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .math-step h4 {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+    .formula-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: 'Consolas', 'SFMono-Regular', monospace;
+      font-size: 12px;
+      margin: 5px 0;
+      overflow-x: auto;
+    }
+
+    /* Modal for 15-min PHF Calculator */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .app-header .header-actions, .wizard-panel, .out-tabs { display: none !important; }
+      .workspace { display: block !important; padding: 0 !important; }
+      .opanel { display: flex !important; margin-bottom: 18px !important; }
+      .panel-card, .kpi-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span class="brand-dot" style="background:#ef4444"></span>
+          <span class="brand-dot" style="background:#facc15"></span>
+          <span class="brand-dot" style="background:#22c55e"></span>
+        </div>
+        <div>
+          <div class="brand-title">
+            SemaforiLab Pro
+            <span class="brand-badge">Webster &bull; HCM 2010 &bull; Cal y Mayor</span>
+            <span class="brand-badge" style="background:rgba(6,182,212,0.14);color:var(--accent);border-color:rgba(6,182,212,0.35);">👤 Autor: Diego Haro Avalos</span>
+          </div>
+          <div class="brand-sub">Diseño Óptimo de Fases, Ciclo, Niveles de Servicio y Diagnóstico Vial &bull; Creado por <strong style="color:var(--text);">Diego Haro Avalos</strong></div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <input type="text" id="projectNameInput" class="proj-input" value="Intersección Av. Principal × Calle Central" title="Nombre del proyecto o ejercicio">
+        <select id="presetSelect" class="ctrl-select" title="Cargar caso de ejemplo o limpiar formulario">
+          <option value="">📂 Cargar Escenario / Ejercicio...</option>
+          <option value="std_2f">1. Intersección Balanceada (Óptimo 2 Fases)</option>
+          <option value="heavy_lt">2. Arteria con Altos Giros Izquierdos (Bahías 3–4 Fases)</option>
+          <option value="shared_split">3. Accesos sin Bahías y Giros Conflictivos (Fases Separadas)</option>
+          <option value="t_junc">4. Intersección en T (3 Accesos)</option>
+          <option value="oversat">5. Intersección Colapsada — No Abastece (Diagnóstico Vial)</option>
+          <option value="blank">🧹 Limpiar Datos (Nuevo Ejercicio desde Cero)</option>
+        </select>
+        <button id="btnUndoInfra" class="btn btn-warn" style="display:none" onclick="undoInfraChange()">↩️ Deshacer Mejora Aplicada</button>
+        <button id="btnThemeToggle" class="btn" onclick="toggleTheme()" title="Cambiar tema oscuro / claro">☀️ Modo Claro</button>
+        <button id="btnPrint" class="btn btn-primary" onclick="window.print()" title="Imprimir o guardar reporte completo en PDF">🖨️ Exportar / Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Workspace -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN: GUIDED INPUT WIZARD -->
+    <aside class="wizard-panel">
+      <div class="wizard-header">
+        <div class="wizard-title">
+          <span>📋 Datos de Entrada del Diseño</span>
+          <button class="btn btn-sm" onclick="openPHFModal()" title="Calcular FHMD a partir de aforos cada 15 minutos">🧮 Calc. FHMD</button>
+        </div>
+        <div class="wizard-sub">Ingresa los datos de tu intersección; el diseño óptimo se actualiza al instante.</div>
+      </div>
+
+      <div class="wiz-tabs">
+        <button class="wiz-tab active" data-wtab="vol" onclick="switchWizTab('vol')">1. Volúmenes</button>
+        <button class="wiz-tab" data-wtab="geom" onclick="switchWizTab('geom')">2. Geometría</button>
+        <button class="wiz-tab" data-wtab="ped" onclick="switchWizTab('ped')">3. Peatones</button>
+        <button class="wiz-tab" data-wtab="cfg" onclick="switchWizTab('cfg')">4. Método</button>
+      </div>
+
+      <div class="wizard-body">
+        <!-- STEP 1: APPROACHES & VEHICULAR VOLUMES -->
+        <div id="wpanel-vol" class="wpanel active">
+          <div class="sec-note">
+            <strong>¿Qué accesos existen?</strong> Activa o desactiva cada rama (4 accesos en cruz, 3 en T o vías de 1 sentido) e ingresa los volúmenes horarios por movimiento (<strong>GI</strong>: Izquierda, <strong>D</strong>: Directo, <strong>GD</strong>: Derecha).
+          </div>
+
+          <div class="topo-bar">
+            <button class="btn btn-sm" onclick="setTopology(true,true,true,true)">➕ Cruz (4 Accesos)</button>
+            <button class="btn btn-sm" onclick="setTopology(false,true,true,true)">⊤ En T (Sin Norte)</button>
+            <button class="btn btn-sm" onclick="setTopology(true,true,false,true)">⊣ En T (Sin Este)</button>
+            <button class="btn btn-sm" onclick="setOneWayCross()">⇄ 1 Sentido (N→S y O→E)</button>
+          </div>
+
+          <div class="app-toggles">
+            <button id="tog-N" class="app-tog active" onclick="toggleApproach('N')">↓ Acceso Norte</button>
+            <button id="tog-S" class="app-tog active" onclick="toggleApproach('S')">↑ Acceso Sur</button>
+            <button id="tog-E" class="app-tog active" onclick="toggleApproach('E')">← Acceso Este</button>
+            <button id="tog-W" class="app-tog active" onclick="toggleApproach('W')">→ Acceso Oeste</button>
+          </div>
+
+          <div id="volInputsMount"></div>
+        </div>
+
+        <!-- STEP 2: ROADWAY GEOMETRY & LANES -->
+        <div id="wpanel-geom" class="wpanel">
+          <div class="sec-note" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span><strong>Sección Vial y Carriles:</strong> Define bahías exclusivas de giro, carriles directos, anchos, velocidad, pendiente y fricción lateral.</span>
+            <button class="btn btn-sm" onclick="copyNorthGeomToAll()" title="Copiar ancho, velocidad y pendiente del Acceso Norte a los demás">📋 Igualar a N</button>
+          </div>
+          <div id="geomInputsMount"></div>
+        </div>
+
+        <!-- STEP 3: PEDESTRIANS -->
+        <div id="wpanel-ped" class="wpanel">
+          <div class="sec-note">
+            <strong>Cruces Peatonales:</strong> Verifica que cada fase vehicular otorgue tiempo seguro de cruce (<em>Camine + Despeje Peatonal</em>) y evalúa si se justifica una fase exclusiva <em>Todo Peatón</em>.
+          </div>
+
+          <div class="app-card">
+            <div class="app-card-head">
+              <span class="app-badge">🚶 Parámetros Peatonales Globales</span>
+            </div>
+            <div style="margin-bottom:8px;">
+              <label class="chk-row">
+                <input type="checkbox" id="cfg-pedEnforce" checked onchange="syncGlobalParams()">
+                Exigir cumplimiento de verde mínimo peatonal en fases concurrentes
+              </label>
+            </div>
+            <div class="inp-grid-2" style="margin-bottom:7px;">
+              <div class="field">
+                <label>Tiempo "Camine" (Wp) <span class="unit">s</span></label>
+                <input type="number" id="cfg-pedWalk" min="3" max="25" step="1" value="7" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Velocidad caminata (vp) <span class="unit">m/s</span></label>
+                <input type="number" id="cfg-pedSpeed" min="0.7" max="1.8" step="0.05" value="1.20" oninput="syncGlobalParams()">
+              </div>
+            </div>
+            <div class="inp-grid-2">
+              <div class="field">
+                <label>Criterio despeje peatonal</label>
+                <select id="cfg-pedRule" onchange="syncGlobalParams()">
+                  <option value="with_amber">Wp + Despeje ≤ G + A (HCM)</option>
+                  <option value="green_only">Wp + Despeje ≤ G (Conservador)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Fase "Todo Peatón"</label>
+                <select id="cfg-evalScramble" onchange="syncGlobalParams()">
+                  <option value="auto">Automático (según demanda)</option>
+                  <option value="force_on">Forzar Fase Exclusiva Peatón</option>
+                  <option value="off">No incluir (Solo concurrente)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="pedInputsMount"></div>
+        </div>
+
+        <!-- STEP 4: DESIGN METHODOLOGY & SIGNAL PARAMETERS -->
+        <div id="wpanel-cfg" class="wpanel">
+          <div class="sec-note">
+            <strong>Criterios de Ingeniería Semafórica:</strong> Selecciona la metodología académica o normativa, tiempos perdidos y restricciones del controlador.
+          </div>
+
+          <div class="app-card">
+            <div class="app-card-head"><span class="app-badge">⚙️ Metodología y Saturación</span></div>
+            <div class="field" style="margin-bottom:8px;">
+              <label>Método de Diseño y Optimización</label>
+              <select id="cfg-method" onchange="syncGlobalParams()">
+                <option value="hcm_webster">HCM 2010 + Ciclo Óptimo de Webster (Recomendado)</option>
+                <option value="hcm_xc">HCM 2010 por Grado de Saturación Objetivo (Xc)</option>
+                <option value="calymayor">Cal y Mayor & Cárdenas Clásico (ADE + Webster)</option>
+              </select>
+            </div>
+
+            <div class="inp-grid-3" style="margin-bottom:8px;">
+              <div class="field">
+                <label>Flujo Base s0 <span class="unit">veh/h/c</span></label>
+                <input type="number" id="cfg-s0" min="1200" max="2200" step="25" value="1900" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Xc Objetivo</label>
+                <input type="number" id="cfg-targetXc" min="0.60" max="0.98" step="0.01" value="0.85" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Equiv. Pesado ET</label>
+                <input type="number" id="cfg-et" min="1.0" max="4.0" step="0.1" value="2.0" oninput="syncGlobalParams()">
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="chk-row">
+                <input type="checkbox" id="cfg-useGeomFactors" checked onchange="syncGlobalParams()">
+                Aplicar factores de ajuste geométricos HCM (ancho, pendiente, parqueo, buses)
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" id="cfg-areaCBD" onchange="syncGlobalParams()">
+                Zona Central Comercial Densa — CBD (fa = 0.90)
+              </label>
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-card-head"><span class="app-badge">⏱️ Entreverdes (Amarillo y Todo Rojo) y Pérdidas</span></div>
+            <div class="field" style="margin-bottom:8px;">
+              <label>Cálculo de Intervalos de Seguridad (A y TR)</label>
+              <select id="cfg-clearanceMode" onchange="syncGlobalParams()">
+                <option value="ite_auto">Automático Físico (Fórmulas ITE / Cal y Mayor)</option>
+                <option value="manual">Valores Fijos Manuales (Ejercicios con A y TR dados)</option>
+              </select>
+            </div>
+
+            <div id="iteParamsBox" class="inp-grid-3" style="margin-bottom:8px;">
+              <div class="field">
+                <label>t reacción (tpr) <span class="unit">s</span></label>
+                <input type="number" id="cfg-tpr" min="0.5" max="2.5" step="0.1" value="1.0" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Desacel. (a) <span class="unit">m/s²</span></label>
+                <input type="number" id="cfg-decel" min="2.0" max="4.5" step="0.05" value="3.05" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Long. Veh (Lv) <span class="unit">m</span></label>
+                <input type="number" id="cfg-vehLen" min="4.0" max="12.0" step="0.1" value="6.10" oninput="syncGlobalParams()">
+              </div>
+            </div>
+
+            <div id="manualClearanceBox" class="inp-grid-2" style="display:none;margin-bottom:8px;">
+              <div class="field">
+                <label>Amarillo Fijo (A) <span class="unit">s</span></label>
+                <input type="number" id="cfg-manualAmber" min="2" max="7" step="0.5" value="3.0" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Todo Rojo Fijo (TR) <span class="unit">s</span></label>
+                <input type="number" id="cfg-manualAllRed" min="0" max="6" step="0.5" value="2.0" oninput="syncGlobalParams()">
+              </div>
+            </div>
+
+            <div class="inp-grid-2">
+              <div class="field">
+                <label>Pérdida arranque (l1) <span class="unit">s</span></label>
+                <input type="number" id="cfg-l1" min="0" max="5" step="0.5" value="2.0" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Extensión verde (e) <span class="unit">s</span></label>
+                <input type="number" id="cfg-extGreen" min="0" max="5" step="0.5" value="2.0" oninput="syncGlobalParams()">
+              </div>
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-card-head"><span class="app-badge">🎛️ Restricciones de Ciclo y Controlador</span></div>
+            <div class="inp-grid-3" style="margin-bottom:8px;">
+              <div class="field">
+                <label>Ciclo Mín <span class="unit">s</span></label>
+                <input type="number" id="cfg-cMin" min="25" max="90" step="5" value="40" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Ciclo Máx <span class="unit">s</span></label>
+                <input type="number" id="cfg-cMax" min="60" max="240" step="5" value="130" oninput="syncGlobalParams()">
+              </div>
+              <div class="field">
+                <label>Verde Mín Veh <span class="unit">s</span></label>
+                <input type="number" id="cfg-gMinVeh" min="5" max="25" step="1" value="10" oninput="syncGlobalParams()">
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:8px;">
+              <label>Precisión / Redondeo de Tiempos</label>
+              <select id="cfg-roundMode" onchange="syncGlobalParams()">
+                <option value="int1">Segundos enteros (Controlador real: 1 s)</option>
+                <option value="int5_cycle">Ciclo múltiplo de 5 s y verdes a 1 s</option>
+                <option value="exact">Exacto con decimales (0.1 s — Cotejo académico)</option>
+              </select>
+            </div>
+
+            <div class="inp-grid-2">
+              <div class="field">
+                <label>Selección de Plan de Fases</label>
+                <select id="cfg-forcedPlanId" onchange="syncGlobalParams()">
+                  <option value="auto">✨ Óptimo Automático</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Ciclo Fijo Manual (0=Auto) <span class="unit">s</span></label>
+                <input type="number" id="cfg-forcedCycle" min="0" max="240" step="1" value="0" oninput="syncGlobalParams()">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-footer">
+        <button id="btnWizPrev" class="btn" onclick="stepWiz(-1)">← Anterior</button>
+        <span id="wizStepIndicator" style="font-size:11px;color:var(--text-muted);font-weight:700;">Paso 1 de 4</span>
+        <button id="btnWizNext" class="btn btn-primary" onclick="stepWiz(1)">Siguiente: Geometría →</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: ENGINEERING DESIGN & RESULTS DASHBOARD -->
+    <section class="dashboard">
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Plan de Fases Óptimo</div>
+          <div id="kpiPlanName" class="kpi-val" style="font-size:16px;font-family:inherit;">2 Fases</div>
+          <div id="kpiPlanSub" class="kpi-sub">Selección automática</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-lbl">Tiempo de Ciclo (C)</div>
+          <div id="kpiCycle" class="kpi-val" style="color:var(--primary)">75 s</div>
+          <div id="kpiLostTime" class="kpi-sub">Tiempo perdido L = 10.0 s</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-lbl">Saturación y Flujo Crítico</div>
+          <div id="kpiMaxX" class="kpi-val">X = 0.72</div>
+          <div id="kpiCritY" class="kpi-sub">Suma crítica Y = 0.620</div>
+        </div>
+
+        <div class="kpi-card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <div class="kpi-lbl">Demora y Nivel de Servicio</div>
+            <div id="kpiDelay" class="kpi-val">21.4 s/veh</div>
+            <div class="kpi-sub">Promedio intersección (HCM)</div>
+          </div>
+          <div id="kpiLOSBadge" class="los-badge los-C">C</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-lbl">Diagnóstico de Capacidad</div>
+          <div id="kpiStatusPill" class="kpi-val" style="font-size:15px;font-family:inherit;color:var(--ok);">✅ Abastece</div>
+          <div id="kpiStatusSub" class="kpi-sub">Reserva adecuada</div>
+        </div>
+      </div>
+
+      <!-- Smart Diagnostic & Infrastructure Alert Banner -->
+      <div id="diagBanner" class="diag-banner diag-ok"></div>
+
+      <!-- Output View Tabs -->
+      <div class="out-tabs">
+        <button class="out-tab active" data-otab="design" onclick="switchOutTab('design')">🚦 Diseño Óptimo, Fases y Carta de Tiempos</button>
+        <button class="out-tab" data-otab="los" onclick="switchOutTab('los')">📊 Niveles de Servicio y Colas (HCM)</button>
+        <button class="out-tab" data-otab="alt" onclick="switchOutTab('alt')">🛠️ Diagnóstico Vial y Comparador de Fases</button>
+        <button class="out-tab" data-otab="math" onclick="switchOutTab('math')">📐 Memoria de Cálculo Paso a Paso</button>
+      </div>
+
+      <!-- OUTPUT PANEL 1: OPTIMAL DESIGN, PHASES & TIMING CHART -->
+      <div id="opanel-design" class="opanel active">
+        <div class="design-top-grid">
+          <div class="panel-card" style="display:flex;flex-direction:column;">
+            <div class="panel-title">
+              <span>🗺️ Planta Geométrica, Demanda y NDS por Acceso</span>
+            </div>
+            <div id="svgIntersectionBox" style="flex:1;display:flex;align-items:center;justify-content:center;"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>🔄 Secuencia Óptima de Fases Semafóricas</span>
+              <span id="phaseSummaryTag" style="font-size:11.5px;color:var(--text-muted);font-weight:600;"></span>
+            </div>
+            <div id="phaseCardsBox" class="phase-cards-grid"></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>⏱️ Diagrama de Barras de Programación Semafórica (0 → C)</span>
+            <span style="font-size:11px;color:var(--text-muted);font-weight:600;">🟢 Verde (G) &nbsp;|&nbsp; 🟡 Amarillo (A) &nbsp;|&nbsp; 🔴 Todo Rojo (TR) / Rojo (R) &nbsp;|&nbsp; 🚶 Peatonal</span>
+          </div>
+          <div id="timingChartBox"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>🎛️ Tabla de Programación del Controlador y Almacenamiento de Bahías</span>
+          </div>
+          <div id="controllerTableBox" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- OUTPUT PANEL 2: LOS, CAPACITY & QUEUES -->
+      <div id="opanel-los" class="opanel">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>📊 Evaluación Operativa por Grupo de Carriles, Acceso e Intersección</span>
+            <span style="font-size:11px;color:var(--text-muted);">★ indica el movimiento crítico determinante de cada fase</span>
+          </div>
+          <div id="losTableBox" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- OUTPUT PANEL 3: INFRASTRUCTURE ALTERNATIVES & CANDIDATE PLANS -->
+      <div id="opanel-alt" class="opanel">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>🏗️ Diagnóstico de Suficiencia y Alternativas Recomendadas de Infraestructura / Operación</span>
+          </div>
+          <div id="infraDiagnosticBox"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>⚖️ Comparativa de Todos los Planes de Fases Evaluados por el Motor</span>
+            <span style="font-size:11px;color:var(--text-muted);">Puedes fijar cualquiera de los esquemas haciendo clic en "Usar Plan"</span>
+          </div>
+          <div id="candidatePlansBox" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- OUTPUT PANEL 4: STEP-BY-STEP CALCULATION MEMORY -->
+      <div id="opanel-math" class="opanel">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>📐 Memoria Técnica y Desarrollo Matemático Paso a Paso</span>
+            <span style="font-size:11px;color:var(--text-muted);">Fórmulas sustituidas con los datos actuales</span>
+          </div>
+          <div id="stepByStepBox"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer style="max-width:1600px;margin:0 auto 24px;padding:12px 18px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--text-muted);">
+    <div>
+      🚦 <strong style="color:var(--text);">SemaforiLab Pro</strong> &mdash; Programa creado por <strong style="color:var(--primary);">Diego Haro Avalos</strong>
+    </div>
+    <div>
+      Modelación y Simulación de Transporte (Webster &bull; HCM 2010 &bull; Cal y Mayor)
+    </div>
+  </footer>
+
+  <!-- 15-Minute PHF Calculator Modal -->
+  <div id="phfModal" class="modal-backdrop" onclick="if(event.target===this)closePHFModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:15px;font-weight:800;">🧮 Calculadora de FHMD (Aforos de 15 min)</h3>
+        <button class="btn btn-sm" onclick="closePHFModal()">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+        Ingresa los 4 conteos consecutivos de 15 minutos de la hora pico para calcular <code>VHMD</code> y <code>FHMD = VHMD / (4 × V15_máx)</code>.
+      </p>
+      <div class="inp-grid-4" style="margin-bottom:10px;">
+        <div class="field"><label>0–15 min</label><input type="number" id="m15-1" value="180" min="0" oninput="calcModalPHF()"></div>
+        <div class="field"><label>15–30 min</label><input type="number" id="m15-2" value="210" min="0" oninput="calcModalPHF()"></div>
+        <div class="field"><label>30–45 min</label><input type="number" id="m15-3" value="245" min="0" oninput="calcModalPHF()"></div>
+        <div class="field"><label>45–60 min</label><input type="number" id="m15-4" value="195" min="0" oninput="calcModalPHF()"></div>
+      </div>
+      <div id="m15Result" class="formula-box" style="margin-bottom:10px;"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <select id="m15Target" class="ctrl-select">
+          <option value="ALL">Aplicar FHMD a todos los accesos</option>
+          <option value="N">Solo Acceso Norte</option>
+          <option value="S">Solo Acceso Sur</option>
+          <option value="E">Solo Acceso Este</option>
+          <option value="W">Solo Acceso Oeste</option>
+        </select>
+        <button class="btn btn-primary" onclick="applyModalPHF()">Aplicar FHMD</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DATA MODEL, PRESETS & INPUT STATE MANAGEMENT
+       ========================================================================= */
+    const DIRS = ['N', 'S', 'E', 'W'];
+    const DIR_META = {
+      N: { label: 'Acceso Norte', arrow: '↓', flowTxt: 'Norte → Sur', opp: 'S', axis: 'NS', crossAxis: 'EW', color: '#3b82f6' },
+      S: { label: 'Acceso Sur',   arrow: '↑', flowTxt: 'Sur → Norte', opp: 'N', axis: 'NS', crossAxis: 'EW', color: '#8b5cf6' },
+      E: { label: 'Acceso Este',  arrow: '←', flowTxt: 'Este → Oeste', opp: 'W', axis: 'EW', crossAxis: 'NS', color: '#ef4444' },
+      W: { label: 'Acceso Oeste', arrow: '→', flowTxt: 'Oeste → Este', opp: 'E', axis: 'EW', crossAxis: 'NS', color: '#f59e0b' }
+    };
+
+    function makeDefaultApproach(dir, overrides = {}) {
+      const defNames = { N: 'Av. Norte', S: 'Av. Sur', E: 'Calle Este', W: 'Calle Oeste' };
+      return Object.assign({
+        active: true,
+        name: defNames[dir],
+        vL: 70,
+        vT: 580,
+        vR: 90,
+        phf: 0.92,
+        hvPct: 8,
+        nL: 0,
+        nT: 2,
+        nR: 0,
+        laneWidth: 3.50,
+        crossWidthAuto: true,
+        crossWidthManual: 14.0,
+        speed: 50,
+        grade: 0,
+        parking: false,
+        parkingMan: 15,
+        buses: 0,
+        pedVol: 140,
+        pedLenAuto: true,
+        pedLenManual: 14.0
+      }, overrides);
+    }
+
+    function createInitialState() {
+      return {
+        projectName: 'Intersección Av. Principal × Calle Central',
+        approaches: {
+          N: makeDefaultApproach('N', { vL: 65, vT: 620, vR: 85, nT: 2, pedVol: 160 }),
+          S: makeDefaultApproach('S', { vL: 55, vT: 560, vR: 75, nT: 2, pedVol: 140 }),
+          E: makeDefaultApproach('E', { vL: 45, vT: 420, vR: 65, nT: 2, pedVol: 180 }),
+          W: makeDefaultApproach('W', { vL: 50, vT: 460, vR: 70, nT: 2, pedVol: 170 })
+        },
+        params: {
+          method: 'hcm_webster',
+          s0: 1900,
+          useGeomFactors: true,
+          areaCBD: false,
+          targetXc: 0.85,
+          et: 2.0,
+          clearanceMode: 'ite_auto',
+          tpr: 1.0,
+          decel: 3.05,
+          vehLen: 6.10,
+          manualAmber: 3.0,
+          manualAllRed: 2.0,
+          l1: 2.0,
+          extGreen: 2.0,
+          cMin: 40,
+          cMax: 130,
+          gMinVeh: 10,
+          roundMode: 'int1',
+          pedEnforce: true,
+          pedWalk: 7,
+          pedSpeed: 1.20,
+          pedRule: 'with_amber',
+          evalScramble: 'auto',
+          forcedPlanId: 'auto',
+          forcedCycle: 0
+        }
+      };
+    }
+
+    let state = createInitialState();
+    let undoSnapshot = null;
+    let currentDesign = null;
+
+    const PRESETS = {
+      std_2f: () => createInitialState(),
+      heavy_lt: () => {
+        const s = createInitialState();
+        s.projectName = 'Arteria Principal con Bahías de Giro Izquierdo';
+        s.approaches.N = makeDefaultApproach('N', { vL: 240, vT: 820, vR: 110, nL: 1, nT: 2, speed: 55, pedVol: 150 });
+        s.approaches.S = makeDefaultApproach('S', { vL: 210, vT: 780, vR: 95,  nL: 1, nT: 2, speed: 55, pedVol: 140 });
+        s.approaches.E = makeDefaultApproach('E', { vL: 60,  vT: 430, vR: 80,  nL: 0, nT: 2, speed: 45, pedVol: 190 });
+        s.approaches.W = makeDefaultApproach('W', { vL: 55,  vT: 450, vR: 70,  nL: 0, nT: 2, speed: 45, pedVol: 180 });
+        return s;
+      },
+      shared_split: () => {
+        const s = createInitialState();
+        s.projectName = 'Intersección sin Bahías Exclusivas y Giros Altos';
+        s.approaches.N = makeDefaultApproach('N', { vL: 250, vT: 480, vR: 70, nL: 0, nT: 2, pedVol: 110 });
+        s.approaches.S = makeDefaultApproach('S', { vL: 235, vT: 460, vR: 65, nL: 0, nT: 2, pedVol: 100 });
+        s.approaches.E = makeDefaultApproach('E', { vL: 35,  vT: 320, vR: 50, nL: 0, nT: 2, pedVol: 110 });
+        s.approaches.W = makeDefaultApproach('W', { vL: 30,  vT: 340, vR: 55, nL: 0, nT: 2, pedVol: 110 });
+        return s;
+      },
+      t_junc: () => {
+        const s = createInitialState();
+        s.projectName = 'Intersección en T (Av. Este–Oeste con Acceso Sur)';
+        s.approaches.N = makeDefaultApproach('N', { active: false, vL: 0, vT: 0, vR: 0, pedVol: 0 });
+        s.approaches.S = makeDefaultApproach('S', { active: true, name: 'Rama Sur', vL: 220, vT: 0, vR: 180, nL: 1, nT: 0, nR: 1, pedVol: 140 });
+        s.approaches.E = makeDefaultApproach('E', { active: true, name: 'Av. Este', vL: 190, vT: 760, vR: 0, nL: 1, nT: 2, nR: 0, pedVol: 90 });
+        s.approaches.W = makeDefaultApproach('W', { active: true, name: 'Av. Oeste', vL: 0, vT: 810, vR: 160, nL: 0, nT: 2, nR: 0, pedVol: 110 });
+        return s;
+      },
+      oversat: () => {
+        const s = createInitialState();
+        s.projectName = 'Nodo Urbano Crítico Sobresaturado (Diagnóstico Vial)';
+        s.approaches.N = makeDefaultApproach('N', { vL: 230, vT: 1050, vR: 180, nL: 0, nT: 2, parking: true, buses: 18, hvPct: 12, pedVol: 260 });
+        s.approaches.S = makeDefaultApproach('S', { vL: 210, vT: 980,  vR: 150, nL: 0, nT: 2, parking: true, buses: 15, hvPct: 12, pedVol: 240 });
+        s.approaches.E = makeDefaultApproach('E', { vL: 175, vT: 790,  vR: 140, nL: 0, nT: 2, parking: false, buses: 10, hvPct: 10, pedVol: 220 });
+        s.approaches.W = makeDefaultApproach('W', { vL: 165, vT: 820,  vR: 130, nL: 0, nT: 2, parking: false, buses: 10, hvPct: 10, pedVol: 210 });
+        return s;
+      },
+      blank: () => {
+        const s = createInitialState();
+        s.projectName = 'Nuevo Ejercicio de Semaforización';
+        DIRS.forEach(d => {
+          s.approaches[d] = makeDefaultApproach(d, {
+            vL: 0, vT: 300, vR: 0, phf: 1.00, hvPct: 0,
+            nL: 0, nT: 1, nR: 0, laneWidth: 3.60, speed: 50, grade: 0,
+            parking: false, buses: 0, pedVol: 0
+          });
+        });
+        return s;
+      }
+    };
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function computeAutoWidths(st) {
+      const app = st.approaches;
+      // Total lanes on N-S street (inbound + outbound approximation)
+      const lanesN = app.N.active ? (app.N.nL + app.N.nT + app.N.nR) : 0;
+      const lanesS = app.S.active ? (app.S.nL + app.S.nT + app.S.nR) : 0;
+      const wNS_lane = ((app.N.active ? app.N.laneWidth : 0) + (app.S.active ? app.S.laneWidth : 0)) /
+                       Math.max(1, (app.N.active ? 1 : 0) + (app.S.active ? 1 : 0)) || 3.5;
+
+      const lanesE = app.E.active ? (app.E.nL + app.E.nT + app.E.nR) : 0;
+      const lanesW = app.W.active ? (app.W.nL + app.W.nT + app.W.nR) : 0;
+      const wEW_lane = ((app.E.active ? app.E.laneWidth : 0) + (app.W.active ? app.W.laneWidth : 0)) /
+                       Math.max(1, (app.E.active ? 1 : 0) + (app.W.active ? 1 : 0)) || 3.5;
+
+      // Street total width (if two-way, inbound + outbound lanes; if one-way, active approach lanes)
+      const totalLanesNSStreet = (app.N.active && app.S.active)
+        ? (Math.max(lanesN, 1) + Math.max(lanesS, 1))
+        : Math.max(lanesN + lanesS, 2);
+      const totalLanesEWStreet = (app.E.active && app.W.active)
+        ? (Math.max(lanesE, 1) + Math.max(lanesW, 1))
+        : Math.max(lanesE + lanesW, 2);
+
+      const widthStreetNS = +(totalLanesNSStreet * wNS_lane).toFixed(1);
+      const widthStreetEW = +(totalLanesEWStreet * wEW_lane).toFixed(1);
+
+      return {
+        // N and S vehicles cross the E-W street:
+        crossW: {
+          N: app.N.crossWidthAuto ? widthStreetEW : Math.max(4, +app.N.crossWidthManual || 12),
+          S: app.S.crossWidthAuto ? widthStreetEW : Math.max(4, +app.S.crossWidthManual || 12),
+          E: app.E.crossWidthAuto ? widthStreetNS : Math.max(4, +app.E.crossWidthManual || 12),
+          W: app.W.crossWidthAuto ? widthStreetNS : Math.max(4, +app.W.crossWidthManual || 12)
+        },
+        // Pedestrians crossing approach N or S cross the N-S street; crossing E or W cross the E-W street:
+        pedLen: {
+          N: app.N.pedLenAuto ? widthStreetNS : Math.max(3, +app.N.pedLenManual || 12),
+          S: app.S.pedLenAuto ? widthStreetNS : Math.max(3, +app.S.pedLenManual || 12),
+          E: app.E.pedLenAuto ? widthStreetEW : Math.max(3, +app.E.pedLenManual || 12),
+          W: app.W.pedLenAuto ? widthStreetEW : Math.max(3, +app.W.pedLenManual || 12)
+        },
+        widthStreetNS,
+        widthStreetEW
+      };
+    }
+
+    /* =========================================================================
+       2. BUILD PERSISTENT INPUT FORMS (NO FOCUS LOSS ON TYPING)
+       ========================================================================= */
+    function buildInputForms() {
+      const volMount = document.getElementById('volInputsMount');
+      const geomMount = document.getElementById('geomInputsMount');
+      const pedMount = document.getElementById('pedInputsMount');
+
+      volMount.innerHTML = DIRS.map(d => {
+        const m = DIR_META[d];
+        return `
+        <div id="vcard-${d}" class="app-card">
+          <div class="app-card-head">
+            <span class="app-badge"><span class="dir-pill dir-${d}">${d}</span> ${m.label} <span style="font-weight:500;color:var(--text-muted);font-size:11px;">(${m.flowTxt})</span></span>
+            <input type="text" id="inp-${d}-name" style="width:115px;padding:2px 6px;font-size:11px;border-radius:5px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);" oninput="onAppInput('${d}')">
+          </div>
+          <div class="inp-grid-3" style="margin-bottom:7px;">
+            <div class="field">
+              <label>↰ Giro Izq (GI) <span class="unit">veh/h</span></label>
+              <input type="number" id="inp-${d}-vL" min="0" max="5000" step="10" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>↑ Directo (D) <span class="unit">veh/h</span></label>
+              <input type="number" id="inp-${d}-vT" min="0" max="8000" step="10" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>↱ Giro Der (GD) <span class="unit">veh/h</span></label>
+              <input type="number" id="inp-${d}-vR" min="0" max="5000" step="10" oninput="onAppInput('${d}')">
+            </div>
+          </div>
+          <div class="inp-grid-2">
+            <div class="field">
+              <label>Factor Hora Pico (FHMD)</label>
+              <input type="number" id="inp-${d}-phf" min="0.50" max="1.00" step="0.01" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>Vehículos Pesados <span class="unit">%HV</span></label>
+              <input type="number" id="inp-${d}-hvPct" min="0" max="80" step="1" oninput="onAppInput('${d}')">
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      geomMount.innerHTML = DIRS.map(d => {
+        const m = DIR_META[d];
+        return `
+        <div id="gcard-${d}" class="app-card">
+          <div class="app-card-head">
+            <span class="app-badge"><span class="dir-pill dir-${d}">${d}</span> Geometría ${m.label}</span>
+          </div>
+          <div class="inp-grid-3" style="margin-bottom:7px;">
+            <div class="field">
+              <label>Bahías GI <span class="unit">carr.</span></label>
+              <input type="number" id="inp-${d}-nL" min="0" max="3" step="1" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>Directos/Mix <span class="unit">carr.</span></label>
+              <input type="number" id="inp-${d}-nT" min="0" max="6" step="1" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>Exclusiv. GD <span class="unit">carr.</span></label>
+              <input type="number" id="inp-${d}-nR" min="0" max="2" step="1" oninput="onAppInput('${d}')">
+            </div>
+          </div>
+          <div class="inp-grid-3" style="margin-bottom:7px;">
+            <div class="field">
+              <label>Ancho carril <span class="unit">m</span></label>
+              <input type="number" id="inp-${d}-laneWidth" min="2.5" max="4.8" step="0.05" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>Velocidad <span class="unit">km/h</span></label>
+              <input type="number" id="inp-${d}-speed" min="20" max="100" step="5" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>Pendiente <span class="unit">%</span></label>
+              <input type="number" id="inp-${d}-grade" min="-12" max="12" step="0.5" oninput="onAppInput('${d}')">
+            </div>
+          </div>
+          <div class="inp-grid-2" style="margin-bottom:7px;">
+            <div class="field">
+              <label>
+                <span>Ancho cruce W <span class="unit">m</span></span>
+                <span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;">
+                  <input type="checkbox" id="inp-${d}-crossWidthAuto" onchange="onAppInput('${d}')"> Auto
+                </span>
+              </label>
+              <input type="number" id="inp-${d}-crossWidthManual" min="4" max="60" step="0.5" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>Buses que paran <span class="unit">bus/h</span></label>
+              <input type="number" id="inp-${d}-buses" min="0" max="120" step="1" oninput="onAppInput('${d}')">
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <label class="chk-row">
+              <input type="checkbox" id="inp-${d}-parking" onchange="onAppInput('${d}')">
+              Estacionamiento lateral en vía
+            </label>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span style="font-size:10.5px;color:var(--text-muted);">Maniob/h:</span>
+              <input type="number" id="inp-${d}-parkingMan" min="1" max="120" step="1" style="width:58px;padding:3px 5px;font-size:11px;border-radius:5px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);" oninput="onAppInput('${d}')">
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      pedMount.innerHTML = DIRS.map(d => {
+        const m = DIR_META[d];
+        const phaseHint = (d === 'N' || d === 'S')
+          ? 'Cruza la vía N–S (habilitado durante verde E–O)'
+          : 'Cruza la vía E–O (habilitado durante verde N–S)';
+        return `
+        <div id="pcard-${d}" class="app-card">
+          <div class="app-card-head">
+            <span class="app-badge"><span class="dir-pill dir-${d}">${d}</span> Paso Peatonal ${m.label}</span>
+          </div>
+          <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:6px;">${phaseHint}</div>
+          <div class="inp-grid-2">
+            <div class="field">
+              <label>Flujo peatonal <span class="unit">peat/h</span></label>
+              <input type="number" id="inp-${d}-pedVol" min="0" max="5000" step="10" oninput="onAppInput('${d}')">
+            </div>
+            <div class="field">
+              <label>
+                <span>Long. cruce L <span class="unit">m</span></span>
+                <span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;">
+                  <input type="checkbox" id="inp-${d}-pedLenAuto" onchange="onAppInput('${d}')"> Auto
+                </span>
+              </label>
+              <input type="number" id="inp-${d}-pedLenManual" min="3" max="60" step="0.5" oninput="onAppInput('${d}')">
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function populateFormsFromState() {
+      document.getElementById('projectNameInput').value = state.projectName;
+      const autoW = computeAutoWidths(state);
+
+      DIRS.forEach(d => {
+        const a = state.approaches[d];
+        const tog = document.getElementById(`tog-${d}`);
+        tog.classList.toggle('active', a.active);
+        ['vcard', 'gcard', 'pcard'].forEach(pref => {
+          const el = document.getElementById(`${pref}-${d}`);
+          if (el) el.classList.toggle('inactive-card', !a.active);
+        });
+
+        document.getElementById(`inp-${d}-name`).value = a.name;
+        document.getElementById(`inp-${d}-vL`).value = a.vL;
+        document.getElementById(`inp-${d}-vT`).value = a.vT;
+        document.getElementById(`inp-${d}-vR`).value = a.vR;
+        document.getElementById(`inp-${d}-phf`).value = a.phf;
+        document.getElementById(`inp-${d}-hvPct`).value = a.hvPct;
+
+        document.getElementById(`inp-${d}-nL`).value = a.nL;
+        document.getElementById(`inp-${d}-nT`).value = a.nT;
+        document.getElementById(`inp-${d}-nR`).value = a.nR;
+        document.getElementById(`inp-${d}-laneWidth`).value = a.laneWidth;
+        document.getElementById(`inp-${d}-speed`).value = a.speed;
+        document.getElementById(`inp-${d}-grade`).value = a.grade;
+
+        const cwChk = document.getElementById(`inp-${d}-crossWidthAuto`);
+        const cwInp = document.getElementById(`inp-${d}-crossWidthManual`);
+        cwChk.checked = a.crossWidthAuto;
+        cwInp.disabled = a.crossWidthAuto;
+        cwInp.value = a.crossWidthAuto ? autoW.crossW[d] : a.crossWidthManual;
+
+        document.getElementById(`inp-${d}-buses`).value = a.buses;
+        document.getElementById(`inp-${d}-parking`).checked = a.parking;
+        const pmInp = document.getElementById(`inp-${d}-parkingMan`);
+        pmInp.value = a.parkingMan;
+        pmInp.disabled = !a.parking;
+
+        document.getElementById(`inp-${d}-pedVol`).value = a.pedVol;
+        const plChk = document.getElementById(`inp-${d}-pedLenAuto`);
+        const plInp = document.getElementById(`inp-${d}-pedLenManual`);
+        plChk.checked = a.pedLenAuto;
+        plInp.disabled = a.pedLenAuto;
+        plInp.value = a.pedLenAuto ? autoW.pedLen[d] : a.pedLenManual;
+      });
+
+      const p = state.params;
+      document.getElementById('cfg-pedEnforce').checked = p.pedEnforce;
+      document.getElementById('cfg-pedWalk').value = p.pedWalk;
+      document.getElementById('cfg-pedSpeed').value = p.pedSpeed;
+      document.getElementById('cfg-pedRule').value = p.pedRule;
+      document.getElementById('cfg-evalScramble').value = p.evalScramble;
+
+      document.getElementById('cfg-method').value = p.method;
+      document.getElementById('cfg-s0').value = p.s0;
+      document.getElementById('cfg-targetXc').value = p.targetXc;
+      document.getElementById('cfg-et').value = p.et;
+      document.getElementById('cfg-useGeomFactors').checked = p.useGeomFactors;
+      document.getElementById('cfg-areaCBD').checked = p.areaCBD;
+
+      document.getElementById('cfg-clearanceMode').value = p.clearanceMode;
+      document.getElementById('iteParamsBox').style.display = p.clearanceMode === 'ite_auto' ? 'grid' : 'none';
+      document.getElementById('manualClearanceBox').style.display = p.clearanceMode === 'manual' ? 'grid' : 'none';
+      document.getElementById('cfg-tpr').value = p.tpr;
+      document.getElementById('cfg-decel').value = p.decel;
+      document.getElementById('cfg-vehLen').value = p.vehLen;
+      document.getElementById('cfg-manualAmber').value = p.manualAmber;
+      document.getElementById('cfg-manualAllRed').value = p.manualAllRed;
+      document.getElementById('cfg-l1').value = p.l1;
+      document.getElementById('cfg-extGreen').value = p.extGreen;
+
+      document.getElementById('cfg-cMin').value = p.cMin;
+      document.getElementById('cfg-cMax').value = p.cMax;
+      document.getElementById('cfg-gMinVeh').value = p.gMinVeh;
+      document.getElementById('cfg-roundMode').value = p.roundMode;
+      document.getElementById('cfg-forcedCycle').value = p.forcedCycle;
+    }
+
+    function onAppInput(d) {
+      const a = state.approaches[d];
+      a.name = document.getElementById(`inp-${d}-name`).value || DIR_META[d].label;
+      a.vL = Math.max(0, +document.getElementById(`inp-${d}-vL`).value || 0);
+      a.vT = Math.max(0, +document.getElementById(`inp-${d}-vT`).value || 0);
+      a.vR = Math.max(0, +document.getElementById(`inp-${d}-vR`).value || 0);
+      a.phf = Math.min(1.0, Math.max(0.40, +document.getElementById(`inp-${d}-phf`).value || 0.90));
+      a.hvPct = Math.min(90, Math.max(0, +document.getElementById(`inp-${d}-hvPct`).value || 0));
+
+      a.nL = Math.min(3, Math.max(0, Math.round(+document.getElementById(`inp-${d}-nL`).value || 0)));
+      a.nT = Math.min(6, Math.max(0, Math.round(+document.getElementById(`inp-${d}-nT`).value || 0)));
+      a.nR = Math.min(3, Math.max(0, Math.round(+document.getElementById(`inp-${d}-nR`).value || 0)));
+      a.laneWidth = Math.min(5.0, Math.max(2.4, +document.getElementById(`inp-${d}-laneWidth`).value || 3.5));
+      a.speed = Math.min(110, Math.max(15, +document.getElementById(`inp-${d}-speed`).value || 50));
+      a.grade = Math.min(15, Math.max(-15, +document.getElementById(`inp-${d}-grade`).value || 0));
+
+      const wasAutoW = a.crossWidthAuto;
+      a.crossWidthAuto = document.getElementById(`inp-${d}-crossWidthAuto`).checked;
+      const cwInp = document.getElementById(`inp-${d}-crossWidthManual`);
+      cwInp.disabled = a.crossWidthAuto;
+      if (!a.crossWidthAuto) {
+        a.crossWidthManual = Math.max(4, +cwInp.value || 14);
+      }
+
+      a.buses = Math.max(0, +document.getElementById(`inp-${d}-buses`).value || 0);
+      a.parking = document.getElementById(`inp-${d}-parking`).checked;
+      const pmInp = document.getElementById(`inp-${d}-parkingMan`);
+      pmInp.disabled = !a.parking;
+      a.parkingMan = Math.max(1, +pmInp.value || 15);
+
+      a.pedVol = Math.max(0, +document.getElementById(`inp-${d}-pedVol`).value || 0);
+      a.pedLenAuto = document.getElementById(`inp-${d}-pedLenAuto`).checked;
+      const plInp = document.getElementById(`inp-${d}-pedLenManual`);
+      plInp.disabled = a.pedLenAuto;
+      if (!a.pedLenAuto) {
+        a.pedLenManual = Math.max(3, +plInp.value || 14);
+      }
+
+      // Update auto width fields across all legs without touching focused manual inputs
+      const autoW = computeAutoWidths(state);
+      DIRS.forEach(k => {
+        if (state.approaches[k].crossWidthAuto) {
+          document.getElementById(`inp-${k}-crossWidthManual`).value = autoW.crossW[k];
+        } else if (k === d && wasAutoW && !a.crossWidthAuto) {
+          a.crossWidthManual = autoW.crossW[d];
+          cwInp.value = a.crossWidthManual;
+        }
+        if (state.approaches[k].pedLenAuto) {
+          document.getElementById(`inp-${k}-pedLenManual`).value = autoW.pedLen[k];
+        }
+      });
+
+      runFullDesign();
+    }
+
+    function syncGlobalParams() {
+      const p = state.params;
+      p.pedEnforce = document.getElementById('cfg-pedEnforce').checked;
+      p.pedWalk = Math.max(3, +document.getElementById('cfg-pedWalk').value || 7);
+      p.pedSpeed = Math.max(0.6, +document.getElementById('cfg-pedSpeed').value || 1.2);
+      p.pedRule = document.getElementById('cfg-pedRule').value;
+      p.evalScramble = document.getElementById('cfg-evalScramble').value;
+
+      p.method = document.getElementById('cfg-method').value;
+      p.s0 = Math.max(1000, +document.getElementById('cfg-s0').value || 1900);
+      p.targetXc = Math.min(0.99, Math.max(0.55, +document.getElementById('cfg-targetXc').value || 0.85));
+      p.et = Math.max(1.0, +document.getElementById('cfg-et').value || 2.0);
+      p.useGeomFactors = document.getElementById('cfg-useGeomFactors').checked;
+      p.areaCBD = document.getElementById('cfg-areaCBD').checked;
+
+      p.clearanceMode = document.getElementById('cfg-clearanceMode').value;
+      document.getElementById('iteParamsBox').style.display = p.clearanceMode === 'ite_auto' ? 'grid' : 'none';
+      document.getElementById('manualClearanceBox').style.display = p.clearanceMode === 'manual' ? 'grid' : 'none';
+
+      p.tpr = Math.max(0.3, +document.getElementById('cfg-tpr').value || 1.0);
+      p.decel = Math.max(1.5, +document.getElementById('cfg-decel').value || 3.05);
+      p.vehLen = Math.max(3.5, +document.getElementById('cfg-vehLen').value || 6.1);
+      p.manualAmber = Math.max(1.5, +document.getElementById('cfg-manualAmber').value || 3.0);
+      p.manualAllRed = Math.max(0, +document.getElementById('cfg-manualAllRed').value || 2.0);
+      p.l1 = Math.max(0, +document.getElementById('cfg-l1').value || 2.0);
+      p.extGreen = Math.max(0, +document.getElementById('cfg-extGreen').value || 2.0);
+
+      p.cMin = Math.max(20, +document.getElementById('cfg-cMin').value || 40);
+      p.cMax = Math.max(p.cMin + 10, +document.getElementById('cfg-cMax').value || 130);
+      p.gMinVeh = Math.max(4, +document.getElementById('cfg-gMinVeh').value || 10);
+      p.roundMode = document.getElementById('cfg-roundMode').value;
+      p.forcedPlanId = document.getElementById('cfg-forcedPlanId').value || 'auto';
+      p.forcedCycle = Math.max(0, +document.getElementById('cfg-forcedCycle').value || 0);
+
+      runFullDesign();
+    }
+
+    function toggleApproach(d) {
+      const activeCount = DIRS.filter(k => state.approaches[k].active).length;
+      if (state.approaches[d].active && activeCount <= 2) {
+        alert('Una intersección semaforizada requiere al menos 2 accesos activos.');
+        return;
+      }
+      state.approaches[d].active = !state.approaches[d].active;
+      populateFormsFromState();
+      runFullDesign();
+    }
+
+    function setTopology(n, s, e, w) {
+      state.approaches.N.active = n;
+      state.approaches.S.active = s;
+      state.approaches.E.active = e;
+      state.approaches.W.active = w;
+      populateFormsFromState();
+      runFullDesign();
+    }
+
+    function setOneWayCross() {
+      state.approaches.N.active = true;
+      state.approaches.S.active = false;
+      state.approaches.E.active = false;
+      state.approaches.W.active = true;
+      populateFormsFromState();
+      runFullDesign();
+    }
+
+    function copyNorthGeomToAll() {
+      const ref = state.approaches.N;
+      ['S', 'E', 'W'].forEach(d => {
+        state.approaches[d].laneWidth = ref.laneWidth;
+        state.approaches[d].speed = ref.speed;
+        state.approaches[d].grade = ref.grade;
+        state.approaches[d].hvPct = ref.hvPct;
+        state.approaches[d].phf = ref.phf;
+      });
+      populateFormsFromState();
+      runFullDesign();
+    }
+
+    /* =========================================================================
+       3. CORE TRAFFIC SIGNAL ENGINEERING & OPTIMIZATION ENGINE
+       ========================================================================= */
+
+    // Build physical lane groups for each active approach
+    function buildLaneGroups(st) {
+      const groupsByDir = { N: [], S: [], E: [], W: [] };
+      const geomWarnings = [];
+
+      DIRS.forEach(d => {
+        const a = st.approaches[d];
+        if (!a.active) return;
+
+        const qL = a.vL / a.phf;
+        const qT = a.vT / a.phf;
+        const qR = a.vR / a.phf;
+
+        const hasExclL = a.nL > 0;
+        const hasExclR = a.nR > 0;
+
+        if (hasExclL && qL > 0) {
+          groupsByDir[d].push({
+            id: `${d}_L`,
+            dir: d,
+            groupType: 'L',
+            label: `${DIR_META[d].label} — Giro Izq. Exclusivo`,
+            shortLabel: `${d} (GI Excl.)`,
+            lanes: a.nL,
+            vRaw: a.vL,
+            q: qL,
+            qL: qL, qT: 0, qR: 0,
+            pLT: 1.0, pRT: 0.0,
+            adjCurb: false
+          });
+        }
+
+        const shL = hasExclL ? 0 : qL;
+        const shR = hasExclR ? 0 : qR;
+        const shRawL = hasExclL ? 0 : a.vL;
+        const shRawR = hasExclR ? 0 : a.vR;
+        const qMain = shL + qT + shR;
+        const vRawMain = shRawL + a.vT + shRawR;
+
+        if (qMain > 0) {
+          let lanesMain = a.nT;
+          if (lanesMain <= 0) {
+            lanesMain = 1;
+            geomWarnings.push(`El ${DIR_META[d].label} tiene demanda en carriles directos/compartidos (${Math.round(vRawMain)} veh/h) pero 0 carriles directos; se asumió 1 carril compartido.`);
+          }
+          const movParts = [];
+          if (shL > 0) movParts.push('GI');
+          if (qT > 0) movParts.push('Dir');
+          if (shR > 0) movParts.push('GD');
+
+          groupsByDir[d].push({
+            id: `${d}_T`,
+            dir: d,
+            groupType: 'T',
+            label: `${DIR_META[d].label} — ${movParts.join(' + ')}`,
+            shortLabel: `${d} (${movParts.join('+')})`,
+            lanes: lanesMain,
+            vRaw: vRawMain,
+            q: qMain,
+            qL: shL, qT: qT, qR: shR,
+            pLT: shL / qMain,
+            pRT: shR / qMain,
+            adjCurb: !hasExclR
+          });
+        }
+
+        if (hasExclR && qR > 0) {
+          groupsByDir[d].push({
+            id: `${d}_R`,
+            dir: d,
+            groupType: 'R',
+            label: `${DIR_META[d].label} — Giro Der. Exclusivo`,
+            shortLabel: `${d} (GD Excl.)`,
+            lanes: a.nR,
+            vRaw: a.vR,
+            q: qR,
+            qL: 0, qT: 0, qR: qR,
+            pLT: 0.0, pRT: 1.0,
+            adjCurb: true
+          });
+        }
+      });
+
+      return { groupsByDir, geomWarnings };
+    }
+
+    // Calculate clearance intervals A and TR for a set of terminating directions
+    function calcPhaseClearance(dirsEnding, st, autoW) {
+      const p = st.params;
+      if (p.clearanceMode === 'manual') {
+        const A = p.manualAmber;
+        const TR = p.manualAllRed;
+        return { A, TR, I: A + TR, rawA: A, rawTR: TR };
+      }
+
+      let maxA = 3.0;
+      let maxTR = 1.0;
+      let rawMaxA = 3.0;
+      let rawMaxTR = 1.0;
+
+      dirsEnding.forEach(d => {
+        const a = st.approaches[d];
+        if (!a || !a.active) return;
+        const v_ms = Math.max(4.0, a.speed / 3.6);
+        const G_dec = a.grade / 100.0;
+        const effDecel = Math.max(1.2, p.decel + 9.81 * G_dec);
+        const rawA = p.tpr + v_ms / (2 * effDecel);
+        const W = autoW.crossW[d];
+        const rawTR = (W + p.vehLen) / v_ms;
+
+        if (rawA > rawMaxA) rawMaxA = rawA;
+        if (rawTR > rawMaxTR) rawMaxTR = rawTR;
+      });
+
+      let A, TR;
+      if (p.roundMode === 'exact') {
+        A = Math.min(6.5, Math.max(3.0, Math.round(rawMaxA * 10) / 10));
+        TR = Math.min(5.0, Math.max(1.0, Math.round(rawMaxTR * 10) / 10));
+      } else {
+        // Controller standard integer seconds (rounded safely)
+        A = Math.min(6, Math.max(3, Math.round(rawMaxA)));
+        TR = Math.min(5, Math.max(1, Math.ceil(rawMaxTR - 0.15)));
+      }
+      return { A, TR, I: +(A + TR).toFixed(2), rawA: rawMaxA, rawTR: rawMaxTR };
+    }
+
+    // Compute HCM / Cal y Mayor saturation flow & effective demand for a lane group under a specific left-turn mode
+    function calcLaneGroupSaturation(lg, st, ltMode, oppFlowInfo, isScramble) {
+      const a = st.approaches[lg.dir];
+      const p = st.params;
+
+      // Base geometric & traffic factors
+      const fw = p.useGeomFactors ? Math.min(1.15, Math.max(0.80, 1 + (a.laneWidth - 3.6) / 9)) : 1.0;
+      const fHV = (p.method === 'calymayor')
+        ? 1.0 // In Cal y Mayor, HV multiplies q_ADE instead of reducing s
+        : 100 / (100 + a.hvPct * (p.et - 1));
+      const fg = p.useGeomFactors ? Math.min(1.10, Math.max(0.85, 1 - a.grade / 200)) : 1.0;
+
+      let fp = 1.0;
+      if (p.useGeomFactors && a.parking && lg.adjCurb) {
+        fp = Math.max(0.65, (lg.lanes - 0.1 - (18 * a.parkingMan) / 3600) / lg.lanes);
+      }
+
+      let fbb = 1.0;
+      if (p.useGeomFactors && a.buses > 0 && lg.adjCurb) {
+        fbb = Math.max(0.65, (lg.lanes - (14.4 * a.buses) / 3600) / lg.lanes);
+      }
+
+      const fa = (p.useGeomFactors && p.areaCBD) ? 0.90 : 1.0;
+
+      let fLU = 1.0;
+      if (p.useGeomFactors) {
+        if (lg.groupType === 'L') fLU = lg.lanes >= 2 ? 0.97 : 1.0;
+        else if (lg.groupType === 'T') fLU = lg.lanes === 1 ? 1.0 : (lg.lanes === 2 ? 0.95 : 0.91);
+        else fLU = lg.lanes >= 2 ? 0.95 : 1.0;
+      }
+
+      // Right-turn & pedestrian conflict factor
+      let fRT = 1.0;
+      let fRpb = 1.0;
+      if (p.method !== 'calymayor') {
+        if (lg.groupType === 'R') fRT = 0.85;
+        else if (lg.pRT > 0) fRT = 1.0 - 0.15 * lg.pRT;
+
+        if (!isScramble && lg.pRT > 0) {
+          // Right turns from N cross W/E crosswalk; approximate conflict ped volume
+          const pedConflict = a.pedVol;
+          if (pedConflict > 0) {
+            const occPed = Math.min(0.85, pedConflict / 2000);
+            fRpb = 1.0 - lg.pRT * (0.45 * occPed);
+          }
+        }
+      }
+
+      // Left-turn factor (Protected vs Permissive)
+      let fLT = 1.0;
+      let EL_equiv = 1.05;
+      let spPerm = p.s0 / 1.05;
+
+      const qOpp = oppFlowInfo ? oppFlowInfo.qOpp : 0;
+      if (lg.pLT > 0) {
+        if (ltMode === 'prot' || qOpp <= 1) {
+          EL_equiv = (lg.groupType === 'L' && lg.lanes >= 2) ? 1.08 : 1.05;
+          fLT = lg.groupType === 'L' ? (1 / EL_equiv) : (1 / (1 + lg.pLT * (EL_equiv - 1)));
+        } else {
+          // Permissive filtering with opposing flow + opposing queue clearance
+          const tc = 4.5, tf = 2.5;
+          spPerm = (qOpp * Math.exp((-qOpp * tc) / 3600)) / Math.max(1e-5, 1 - Math.exp((-qOpp * tf) / 3600));
+          const gEff = oppFlowInfo.gEff || 30;
+          const cLen = oppFlowInfo.cLen || 80;
+          const sOpp = Math.max(qOpp + 80, oppFlowInfo.sOpp || 1800);
+          const rOpp = Math.max(5, cLen - gEff);
+          const gq = Math.min(gEff, (qOpp * rOpp) / Math.max(50, sOpp - qOpp));
+          const gu = Math.max(0, gEff - gq);
+          const sneakersPerHr = (1.8 * 3600) / Math.max(30, cLen);
+          const sEffPerm = Math.min(p.s0 / 1.05, Math.max(90, (spPerm * gu) / Math.max(5, gEff) + sneakersPerHr));
+
+          EL_equiv = Math.min(12.0, Math.max(1.15, p.s0 / sEffPerm));
+          if (lg.groupType === 'L') {
+            fLT = Math.max(0.06, sEffPerm / p.s0);
+          } else {
+            fLT = 1 / (1 + lg.pLT * (EL_equiv - 1));
+          }
+        }
+      }
+
+      if (p.method === 'calymayor') {
+        // Cal y Mayor ADE method: transform demand q into q_ADE, apply geometric factors to s
+        const fComp = 1 + (a.hvPct / 100) * (p.et - 1);
+        const eGD = lg.groupType === 'R' ? 1.15 : (isScramble ? 1.15 : 1.25);
+        const eGI = (ltMode === 'prot' || qOpp <= 1) ? 1.08 : EL_equiv;
+        const qEff = (lg.qT * 1.0 + lg.qR * eGD + lg.qL * eGI) * fComp;
+        const sAdj = Math.max(120, p.s0 * lg.lanes * fw * fg * fp * fbb * fa * fLU);
+        return {
+          qEff,
+          sAdj,
+          factors: { fw, fHV: 1 / fComp, fg, fp, fbb, fa, fLU, fRT: 1 / eGD, fRpb: 1.0, fLT: 1 / eGI, EL_equiv }
+        };
+      } else {
+        // HCM 2010 method: qEff = q, sAdj = s0 * N * product(f)
+        const sAdj = Math.max(100, p.s0 * lg.lanes * fw * fHV * fg * fp * fbb * fa * fLU * fRT * fRpb * fLT);
+        return {
+          qEff: lg.q,
+          sAdj,
+          factors: { fw, fHV, fg, fp, fbb, fa, fLU, fRT, fRpb, fLT, EL_equiv }
+        };
+      }
+    }
+
+    // Generate axis sub-strategies for an axis ['N','S'] or ['E','W']
+    function getAxisStrategies(axisName, dirA, dirB, st, groupsByDir) {
+      const aAct = st.approaches[dirA].active && groupsByDir[dirA].length > 0;
+      const bAct = st.approaches[dirB].active && groupsByDir[dirB].length > 0;
+      if (!aAct && !bAct) return [];
+
+      // Only one direction active on this axis (1-way street or T-junction stem)
+      if (aAct && !bAct) {
+        return [{
+          code: `1F_${dirA}`,
+          label: `1 Fase (${DIR_META[dirA].label})`,
+          subPhases: [{
+            tag: `${DIR_META[dirA].label}`,
+            activeGroups: groupsByDir[dirA].map(g => ({ lgId: g.id, dir: dirA, ltMode: 'prot' })),
+            dirsEnding: [dirA],
+            pedAxisServed: axisName === 'NS' ? ['E', 'W'] : ['N', 'S']
+          }]
+        }];
+      }
+      if (!aAct && bAct) {
+        return [{
+          code: `1F_${dirB}`,
+          label: `1 Fase (${DIR_META[dirB].label})`,
+          subPhases: [{
+            tag: `${DIR_META[dirB].label}`,
+            activeGroups: groupsByDir[dirB].map(g => ({ lgId: g.id, dir: dirB, ltMode: 'prot' })),
+            dirsEnding: [dirB],
+            pedAxisServed: axisName === 'NS' ? ['E', 'W'] : ['N', 'S']
+          }]
+        }];
+      }
+
+      // Both directions active on this axis
+      const DIR_ES = { N: 'N', S: 'S', E: 'E', W: 'O' };
+      const esA = DIR_ES[dirA], esB = DIR_ES[dirB];
+      const appA = st.approaches[dirA];
+      const appB = st.approaches[dirB];
+      const hasLT_A = appA.vL > 0;
+      const hasLT_B = appB.vL > 0;
+      const bayA = appA.nL > 0;
+      const bayB = appB.nL > 0;
+      const pedCrossDirs = axisName === 'NS' ? ['E', 'W'] : ['N', 'S'];
+
+      const strategies = [];
+
+      // Strategy 1: Single Simultaneous Permissive Phase
+      strategies.push({
+        code: 'PERM',
+        label: `${esA}–${esB} Simultáneo (Permisivo)`,
+        subPhases: [{
+          tag: `Eje ${esA}–${esB} (Permisivo)`,
+          activeGroups: [
+            ...groupsByDir[dirA].map(g => ({ lgId: g.id, dir: dirA, ltMode: 'perm' })),
+            ...groupsByDir[dirB].map(g => ({ lgId: g.id, dir: dirB, ltMode: 'perm' }))
+          ],
+          dirsEnding: [dirA, dirB],
+          pedAxisServed: pedCrossDirs
+        }]
+      });
+
+      // Strategy 2: Exclusive Protected Left Phase + Through Phase (requires exclusive bay wherever vL > 0)
+      if ((hasLT_A || hasLT_B) && (!hasLT_A || bayA) && (!hasLT_B || bayB)) {
+        const ltGroups = [];
+        if (hasLT_A && bayA) ltGroups.push({ lgId: `${dirA}_L`, dir: dirA, ltMode: 'prot' });
+        if (hasLT_B && bayB) ltGroups.push({ lgId: `${dirB}_L`, dir: dirB, ltMode: 'prot' });
+
+        const trGroups = [
+          ...groupsByDir[dirA].filter(g => g.groupType !== 'L').map(g => ({ lgId: g.id, dir: dirA, ltMode: 'prot' })),
+          ...groupsByDir[dirB].filter(g => g.groupType !== 'L').map(g => ({ lgId: g.id, dir: dirB, ltMode: 'prot' }))
+        ];
+
+        if (ltGroups.length > 0 && trGroups.length > 0) {
+          strategies.push({
+            code: 'PROT_EXCL',
+            label: `GI Protegido ${esA}–${esB} + Directos`,
+            subPhases: [
+              {
+                tag: `Giros Izq. Protegidos (${ltGroups.map(x => DIR_ES[x.dir]).join('+')})`,
+                activeGroups: ltGroups,
+                dirsEnding: ltGroups.map(x => x.dir),
+                pedAxisServed: [],
+                isExclTurnPhase: true
+              },
+              {
+                tag: `Directos y Der. ${esA}–${esB}`,
+                activeGroups: trGroups,
+                dirsEnding: [dirA, dirB],
+                pedAxisServed: pedCrossDirs
+              }
+            ]
+          });
+
+          // Protected-Permissive variant (allowed if single LT bay nL <= 1 and speed < 70)
+          const canPermAfter = appA.nL <= 1 && appB.nL <= 1 && appA.speed < 70 && appB.speed < 70;
+          if (canPermAfter) {
+            strategies.push({
+              code: 'PROT_PERM',
+              label: `GI Protegido-Permisivo ${esA}–${esB}`,
+              isProtPermAxis: true,
+              subPhases: [
+                {
+                  tag: `Flecha GI Adelantada (${ltGroups.map(x => DIR_ES[x.dir]).join('+')})`,
+                  activeGroups: ltGroups,
+                  dirsEnding: ltGroups.map(x => x.dir),
+                  pedAxisServed: [],
+                  isExclTurnPhase: true
+                },
+                {
+                  tag: `Directos + GI Permisivo ${esA}–${esB}`,
+                  activeGroups: [
+                    ...trGroups,
+                    ...ltGroups.map(x => ({ lgId: x.lgId, dir: x.dir, ltMode: 'perm', isSecondaryPerm: true }))
+                  ],
+                  dirsEnding: [dirA, dirB],
+                  pedAxisServed: pedCrossDirs
+                }
+              ]
+            });
+          }
+        }
+      }
+
+      // Strategy 3: Leading Green with Overlap (when A or B has bay & high LT, even if the opposite leg has no bay)
+      [[dirA, dirB], [dirB, dirA]].forEach(([leadD, lagD]) => {
+        const appLead = st.approaches[leadD];
+        if (appLead.nL >= 1 && appLead.vL > 0 && groupsByDir[leadD].some(g => g.groupType !== 'L')) {
+          const leadNonL = groupsByDir[leadD].filter(g => g.groupType !== 'L');
+          strategies.push({
+            code: `LEAD_${leadD}`,
+            label: `Verde Adelantado ${DIR_META[leadD].label}`,
+            hasOverlap: true,
+            subPhases: [
+              {
+                tag: `Adelantado ${DIR_META[leadD].label} (GI+Dir)`,
+                activeGroups: groupsByDir[leadD].map(g => ({
+                  lgId: g.id,
+                  dir: leadD,
+                  ltMode: 'prot',
+                  continuesNext: g.groupType !== 'L'
+                })),
+                dirsEnding: [leadD],
+                pedAxisServed: [],
+                isExclTurnPhase: true
+              },
+              {
+                tag: `Eje ${esA}–${esB} (${DIR_META[lagD].label} + Dir ${DIR_ES[leadD]})`,
+                activeGroups: [
+                  ...leadNonL.map(g => ({ lgId: g.id, dir: leadD, ltMode: 'prot', continuedFromPrev: true })),
+                  ...(appLead.nL === 1 && appLead.speed < 70
+                    ? [{ lgId: `${leadD}_L`, dir: leadD, ltMode: 'perm', isSecondaryPerm: true }]
+                    : []),
+                  ...groupsByDir[lagD].map(g => ({ lgId: g.id, dir: lagD, ltMode: 'perm' }))
+                ],
+                dirsEnding: [leadD, lagD],
+                pedAxisServed: pedCrossDirs
+              }
+            ]
+          });
+        }
+      });
+
+      // Strategy 4: Split Phasing (Separate Approach Phases — works even with nL = 0 shared lanes!)
+      if (hasLT_A || hasLT_B) {
+        strategies.push({
+          code: 'SPLIT',
+          label: `Accesos Separados (${esA} luego ${esB})`,
+          subPhases: [
+            {
+              tag: `${DIR_META[dirA].label} Completo (Sin Oposición)`,
+              activeGroups: groupsByDir[dirA].map(g => ({ lgId: g.id, dir: dirA, ltMode: 'prot' })),
+              dirsEnding: [dirA],
+              pedAxisServed: []
+            },
+            {
+              tag: `${DIR_META[dirB].label} Completo (Sin Oposición)`,
+              activeGroups: groupsByDir[dirB].map(g => ({ lgId: g.id, dir: dirB, ltMode: 'prot' })),
+              dirsEnding: [dirB],
+              pedAxisServed: pedCrossDirs
+            }
+          ]
+        });
+      }
+
+      return strategies;
+    }
+
+    function generateCandidatePlans(st, groupsByDir) {
+      const nsStrats = getAxisStrategies('NS', 'N', 'S', st, groupsByDir);
+      const ewStrats = getAxisStrategies('EW', 'E', 'W', st, groupsByDir);
+
+      const plans = [];
+      const totalPedVol = DIRS.reduce((acc, d) => acc + (st.approaches[d].active ? st.approaches[d].pedVol : 0), 0);
+      const scrambleModes = [];
+      if (st.params.evalScramble === 'force_on') {
+        scrambleModes.push(true);
+      } else if (st.params.evalScramble === 'off') {
+        scrambleModes.push(false);
+      } else {
+        scrambleModes.push(false);
+        if (totalPedVol >= 500) scrambleModes.push(true);
+      }
+
+      // If only one axis has traffic, still form a valid plan
+      const effNS = nsStrats.length ? nsStrats : [{ code: 'NONE', label: 'Sin N-S', subPhases: [] }];
+      const effEW = ewStrats.length ? ewStrats : [{ code: 'NONE', label: 'Sin E-O', subPhases: [] }];
+
+      scrambleModes.forEach(useScramble => {
+        effNS.forEach(ns => {
+          effEW.forEach(ew => {
+            const subPhases = [...ns.subPhases, ...ew.subPhases].map(sp => deepClone(sp));
+            if (useScramble) {
+              subPhases.forEach(sp => { sp.pedAxisServed = []; });
+              subPhases.push({
+                tag: 'Fase Exclusiva Peatonal ("Todo Peatón")',
+                activeGroups: [],
+                dirsEnding: [],
+                pedAxisServed: DIRS.filter(d => st.approaches[d].active),
+                isPedScramble: true
+              });
+            }
+            if (subPhases.length < 1) return;
+
+            const nPh = subPhases.length;
+            const id = `${ns.code}__${ew.code}${useScramble ? '__PED' : ''}`;
+            const shortDesc = [
+              ns.code !== 'NONE' ? ns.label : null,
+              ew.code !== 'NONE' ? ew.label : null,
+              useScramble ? 'Todo Peatón' : null
+            ].filter(Boolean).join(' + ');
+
+            plans.push({
+              id,
+              nPhases: nPh,
+              title: `${nPh} Fases: ${shortDesc}`,
+              shortTitle: `${nPh} Fases (${ns.code}/${ew.code}${useScramble ? '+Peat' : ''})`,
+              nsCode: ns.code,
+              ewCode: ew.code,
+              isScramble: useScramble,
+              subPhases
+            });
+          });
+        });
+      });
+
+      return plans;
+    }
+
+    // Solve cycle, green splits, capacities, delays, queues, and safety warrants for ONE candidate plan
+    function evaluatePhasePlan(plan, st, groupsByDir, autoW) {
+      const p = st.params;
+      const allGroupsMap = {};
+      DIRS.forEach(d => groupsByDir[d].forEach(lg => { allGroupsMap[lg.id] = lg; }));
+
+      const nPh = plan.subPhases.length;
+
+      // 1. Compute clearance (A, TR, I) and lost time l_i for each phase, plus minimum green G_min
+      const phases = plan.subPhases.map((sp, idx) => {
+        let clr;
+        if (sp.isPedScramble) {
+          clr = { A: 0, TR: 2.0, I: 2.0, rawA: 0, rawTR: 2.0 };
+        } else {
+          clr = calcPhaseClearance(sp.dirsEnding, st, autoW);
+        }
+        const li = sp.isPedScramble ? clr.I : Math.max(0, p.l1 + clr.I - p.extGreen);
+
+        // Minimum green: vehicular vs pedestrian
+        let gMinVeh = sp.isPedScramble ? 5 : (sp.isExclTurnPhase ? Math.min(6, p.gMinVeh) : p.gMinVeh);
+        let pedReqTotal = 0;
+        let maxPedCrossLen = 0;
+        let maxPedVol = 0;
+        let fdwTime = 0;
+
+        if (sp.isPedScramble || (p.pedEnforce && sp.pedAxisServed.length > 0)) {
+          sp.pedAxisServed.forEach(pd => {
+            const pa = st.approaches[pd];
+            if (!pa) return;
+            if (!sp.isPedScramble && pa.pedVol <= 0) return;
+            const len = sp.isPedScramble ? autoW.pedLen[pd] * 1.25 : autoW.pedLen[pd]; // diagonal allowance for scramble
+            if (len > maxPedCrossLen) maxPedCrossLen = len;
+            if (pa.pedVol > maxPedVol) maxPedVol = pa.pedVol;
+          });
+          if (maxPedCrossLen > 0) {
+            fdwTime = Math.ceil(maxPedCrossLen / p.pedSpeed);
+            pedReqTotal = p.pedWalk + fdwTime;
+          }
+        }
+
+        let gMinReal = gMinVeh;
+        let pedGovernsMin = false;
+        if (pedReqTotal > 0) {
+          const reqRealG = (p.pedRule === 'with_amber' && !sp.isPedScramble)
+            ? (pedReqTotal - clr.A)
+            : pedReqTotal;
+          if (reqRealG > gMinReal) {
+            gMinReal = reqRealG;
+            pedGovernsMin = true;
+          }
+        }
+
+        return {
+          index: idx,
+          id: `Φ${idx + 1}`,
+          tag: sp.tag,
+          isPedScramble: !!sp.isPedScramble,
+          isExclTurnPhase: !!sp.isExclTurnPhase,
+          activeGroups: sp.activeGroups,
+          pedAxisServed: sp.pedAxisServed,
+          A: clr.A,
+          TR: clr.TR,
+          I: clr.I,
+          rawA: clr.rawA,
+          rawTR: clr.rawTR,
+          li: +li.toFixed(2),
+          gMinReal: +gMinReal.toFixed(1),
+          pedWalk: maxPedCrossLen > 0 ? p.pedWalk : 0,
+          pedFDW: fdwTime,
+          maxPedCrossLen,
+          pedGovernsMin,
+          yCrit: 0,
+          critGroupId: null,
+          gEff: 10,
+          G: 10,
+          R: 30
+        };
+      });
+
+      const L_total = +phases.reduce((s, ph) => s + ph.li, 0).toFixed(2);
+      const sumIntergreens = +phases.reduce((s, ph) => s + ph.I, 0).toFixed(2);
+
+      // 2. Iterative Fixed-Point Evaluation (3 passes so permissive left turns use accurate C and g)
+      let estC = p.forcedCycle > 0 ? p.forcedCycle : 80;
+      let estPhGreens = phases.map(ph => Math.max(ph.gMinReal, 18));
+      let Y_sum = 0;
+      let rawCo_Webster = 0;
+      let rawC_Xc = 0;
+      let groupEvalCache = {};
+
+      for (let iter = 0; iter < 4; iter++) {
+        groupEvalCache = {};
+
+        // Precompute opposing through+right flow & saturation per phase
+        phases.forEach((ph, pIdx) => {
+          if (ph.isPedScramble) {
+            ph.yCrit = 0;
+            ph.critGroupId = null;
+            return;
+          }
+
+          let maxY = 0;
+          let critId = null;
+
+          ph.activeGroups.forEach(ag => {
+            const lg = allGroupsMap[ag.lgId];
+            if (!lg) return;
+            const oppDir = DIR_META[lg.dir].opp;
+            const oppMovesHere = ph.activeGroups.some(x => x.dir === oppDir && !x.isSecondaryPerm && allGroupsMap[x.lgId]?.groupType !== 'L');
+            let qOpp = 0;
+            let sOpp = p.s0;
+            if (oppMovesHere && st.approaches[oppDir].active) {
+              const oppA = st.approaches[oppDir];
+              qOpp = (oppA.vT + oppA.vR) / oppA.phf;
+              sOpp = p.s0 * Math.max(1, oppA.nT + oppA.nR);
+            }
+
+            const satRes = calcLaneGroupSaturation(
+              lg, st, ag.ltMode,
+              { qOpp, sOpp, gEff: estPhGreens[pIdx], cLen: estC },
+              plan.isScramble
+            );
+
+            const key = `${pIdx}__${lg.id}`;
+            groupEvalCache[key] = { ...satRes, qOpp, ltMode: ag.ltMode };
+
+            // Determine demand share that must be served in this primary phase
+            if (ag.isSecondaryPerm) return; // secondary permissive phase supplements protected arrow
+
+            let qForCrit = satRes.qEff;
+            // If this is a protected LT phase followed by a secondary permissive phase, deduct safe permissive capacity
+            const secIdx = phases.findIndex((ph2, idx2) => idx2 !== pIdx && ph2.activeGroups.some(x => x.lgId === lg.id && x.isSecondaryPerm));
+            if (secIdx >= 0) {
+              const oppD = DIR_META[lg.dir].opp;
+              const oppA = st.approaches[oppD];
+              const qOpp2 = oppA && oppA.active ? (oppA.vT + oppA.vR) / oppA.phf : 0;
+              const sOpp2 = oppA && oppA.active ? p.s0 * Math.max(1, oppA.nT + oppA.nR) : p.s0;
+              const permSat = calcLaneGroupSaturation(lg, st, 'perm', { qOpp: qOpp2, sOpp: sOpp2, gEff: estPhGreens[secIdx], cLen: estC }, plan.isScramble);
+              const permCap = permSat.sAdj * (estPhGreens[secIdx] / Math.max(30, estC));
+              qForCrit = Math.max(lg.q * 0.20, satRes.qEff - permCap * 0.80);
+            }
+
+            // If this movement overlaps continuously into next phase or from prev phase, adjust effective ratio
+            if (ag.continuesNext || ag.continuedFromPrev) {
+              qForCrit = satRes.qEff * 0.52;
+            }
+
+            const yVal = qForCrit / satRes.sAdj;
+            if (yVal > maxY) {
+              maxY = yVal;
+              critId = lg.id;
+            }
+          });
+
+          ph.yCrit = maxY;
+          ph.critGroupId = critId;
+        });
+
+        // Account for Scramble phase minimum share in cycle
+        const scrambleFixedReal = phases.reduce((s, ph) => s + (ph.isPedScramble ? ph.gMinReal : 0), 0);
+        const L_effectiveForCycle = L_total + scrambleFixedReal;
+        Y_sum = phases.reduce((s, ph) => s + (ph.isPedScramble ? 0 : ph.yCrit), 0);
+
+        rawCo_Webster = Y_sum < 0.995 ? (1.5 * L_effectiveForCycle + 5) / (1 - Y_sum) : p.cMax;
+        rawC_Xc = (Y_sum < p.targetXc - 0.005) ? (L_effectiveForCycle * p.targetXc) / (p.targetXc - Y_sum) : p.cMax;
+
+        const minCycleByGreens = phases.reduce((s, ph) => s + ph.gMinReal + ph.I, 0);
+
+        let targetC;
+        if (p.forcedCycle > 0) {
+          targetC = Math.max(minCycleByGreens, p.forcedCycle);
+        } else {
+          const baseAnalytical = (p.method === 'hcm_xc') ? rawC_Xc : rawCo_Webster;
+          targetC = Math.min(p.cMax, Math.max(p.cMin, baseAnalytical));
+          if (minCycleByGreens > targetC) {
+            targetC = minCycleByGreens; // Must always satisfy pedestrian & safety minimum greens
+          }
+        }
+
+        if (p.forcedCycle === 0) {
+          if (p.roundMode === 'int5_cycle') targetC = Math.ceil(targetC / 5) * 5;
+          else if (p.roundMode === 'int1') targetC = Math.round(targetC);
+          else targetC = Math.round(targetC * 10) / 10;
+          targetC = Math.max(minCycleByGreens, targetC);
+        }
+
+        estC = targetC;
+
+        // Allocate effective greens g_i respecting gMinEff_i
+        const gMinEffArr = phases.map(ph => ph.gMinReal + ph.I - ph.li);
+        const locked = phases.map(ph => ph.isPedScramble || ph.yCrit <= 0.0001);
+        const gAlloc = phases.map((ph, i) => locked[i] ? gMinEffArr[i] : 0);
+
+        let guard = 0;
+        while (guard++ < 12) {
+          const usedEff = gAlloc.reduce((s, v, i) => s + (locked[i] ? v : 0), 0);
+          const remEff = Math.max(0, estC - L_total - usedEff);
+          const remY = phases.reduce((s, ph, i) => s + (locked[i] ? 0 : ph.yCrit), 0);
+
+          let anyViolated = false;
+          phases.forEach((ph, i) => {
+            if (locked[i]) return;
+            gAlloc[i] = remY > 0 ? remEff * (ph.yCrit / remY) : remEff / Math.max(1, phases.filter((_, k) => !locked[k]).length);
+          });
+
+          phases.forEach((ph, i) => {
+            if (!locked[i] && gAlloc[i] < gMinEffArr[i] - 1e-4) {
+              gAlloc[i] = gMinEffArr[i];
+              locked[i] = true;
+              anyViolated = true;
+            }
+          });
+          if (!anyViolated) break;
+        }
+
+        // Convert to real greens G_i = g_i - I_i + l_i and enforce exact cycle sum
+        const rawRealGreens = phases.map((ph, i) => Math.max(ph.gMinReal, gAlloc[i] - ph.I + ph.li));
+        const targetTotalRealGreen = Math.max(
+          phases.reduce((s, ph) => s + ph.gMinReal, 0),
+          +(estC - sumIntergreens).toFixed(2)
+        );
+
+        let finalRealGreens;
+        if (p.roundMode === 'exact') {
+          const curSum = rawRealGreens.reduce((a, b) => a + b, 0);
+          const diff = targetTotalRealGreen - curSum;
+          finalRealGreens = rawRealGreens.map((g, i) => +(g + (i === 0 ? diff : 0)).toFixed(1));
+        } else {
+          // Hamilton Largest Remainder rounding while preserving G_i >= ceil(gMinReal)
+          const minInts = phases.map(ph => Math.ceil(ph.gMinReal - 1e-6));
+          const targetIntSum = Math.max(minInts.reduce((a, b) => a + b, 0), Math.round(targetTotalRealGreen));
+          estC = targetIntSum + Math.round(sumIntergreens);
+
+          const floors = rawRealGreens.map((g, i) => Math.max(minInts[i], Math.floor(g)));
+          let rem = targetIntSum - floors.reduce((a, b) => a + b, 0);
+          const order = rawRealGreens.map((g, i) => ({ i, frac: g - Math.floor(g), y: phases[i].yCrit }));
+
+          if (rem > 0) {
+            order.sort((a, b) => (b.frac - a.frac) || (b.y - a.y));
+            let k = 0;
+            while (rem > 0) {
+              floors[order[k % order.length].i] += 1;
+              rem--;
+              k++;
+            }
+          } else if (rem < 0) {
+            order.sort((a, b) => (a.frac - b.frac) || (a.y - b.y));
+            let guardRem = 0;
+            while (rem < 0 && guardRem++ < 200) {
+              for (const item of order) {
+                if (rem < 0 && floors[item.i] > minInts[item.i]) {
+                  floors[item.i] -= 1;
+                  rem++;
+                }
+              }
+            }
+          }
+          finalRealGreens = floors;
+        }
+
+        phases.forEach((ph, i) => {
+          ph.G = finalRealGreens[i];
+          ph.gEff = Math.max(1, +(ph.G + ph.I - ph.li).toFixed(2));
+          ph.R = +(estC - ph.G - ph.A).toFixed(2);
+          estPhGreens[i] = ph.gEff;
+        });
+      }
+
+      // 3. Evaluate Every Lane Group's Capacity, v/c, HCM Delay, Queues, and LOS
+      const laneGroupResults = [];
+      let safetyFlags = [];
+
+      // Safety checks on left turns
+      DIRS.forEach(d => {
+        const a = st.approaches[d];
+        if (!a.active || a.vL <= 0) return;
+        const oppD = DIR_META[d].opp;
+        const oppA = st.approaches[oppD];
+        const oppVol = (oppA && oppA.active) ? (oppA.vT + oppA.vR) : 0;
+        const oppLanes = (oppA && oppA.active) ? Math.max(1, oppA.nT) : 1;
+
+        // Check how d's left turn is served in this plan
+        const ltPhases = phases.filter(ph => ph.activeGroups.some(ag => ag.dir === d && (allGroupsMap[ag.lgId]?.pLT > 0)));
+        const hasProtPhase = ltPhases.some(ph => ph.activeGroups.some(ag => ag.dir === d && ag.ltMode === 'prot' && (allGroupsMap[ag.lgId]?.pLT > 0)));
+        const hasPermPhase = ltPhases.some(ph => ph.activeGroups.some(ag => ag.dir === d && ag.ltMode === 'perm' && (allGroupsMap[ag.lgId]?.pLT > 0)));
+
+        if (a.nL >= 2 && hasPermPhase) {
+          safetyFlags.push({
+            severe: true,
+            msg: `Doble bahía de giro izquierdo en ${DIR_META[d].label} prohibida en modo permisivo por seguridad vial.`
+          });
+        }
+        const crossProd = a.vL * oppVol;
+        const limitCP = oppLanes >= 2 ? 100000 : 50000;
+        if (!hasProtPhase && hasPermPhase && oppVol > 0) {
+          if (crossProd > limitCP) {
+            safetyFlags.push({
+              severe: false,
+              msg: `Producto cruzado GI×Opuesto elevado en ${DIR_META[d].label} (${Math.round(crossProd).toLocaleString()} > ${limitCP.toLocaleString()}); se recomienda fase protegida.`
+            });
+          }
+          if (a.speed >= 70 && a.vL >= 60) {
+            safetyFlags.push({
+              severe: false,
+              msg: `Velocidad alta (${a.speed} km/h) en ${DIR_META[d].label}; se recomienda giro izquierdo protegido.`
+            });
+          }
+        }
+      });
+
+      DIRS.forEach(d => {
+        groupsByDir[d].forEach(lg => {
+          // Find all phases where lg moves
+          const activePhList = [];
+          phases.forEach((ph, pIdx) => {
+            const ag = ph.activeGroups.find(x => x.lgId === lg.id);
+            if (ag) activePhList.push({ ph, pIdx, ag, sat: groupEvalCache[`${pIdx}__${lg.id}`] });
+          });
+
+          if (activePhList.length === 0) return;
+
+          // Combine effective green and capacity (handles single phase, overlap continuous green, and prot+perm!)
+          let totalCap = 0;
+          let effGreenCombined = 0;
+          let primarySat = activePhList[0].sat.sAdj;
+          let qDesign = activePhList[0].sat.qEff;
+          let factorsUsed = activePhList[0].sat.factors;
+
+          if (activePhList.length === 1) {
+            const item = activePhList[0];
+            effGreenCombined = item.ph.gEff;
+            primarySat = item.sat.sAdj;
+            totalCap = primarySat * (effGreenCombined / estC);
+          } else {
+            // Either Overlap (continuesNext + continuedFromPrev) or Protected + Permissive
+            const isOverlap = activePhList.some(x => x.ag.continuesNext || x.ag.continuedFromPrev);
+            if (isOverlap) {
+              const p1 = activePhList[0].ph;
+              const p2 = activePhList[1].ph;
+              effGreenCombined = +(p1.G + p1.I + p2.G - p.l1 + p.extGreen).toFixed(2);
+              primarySat = activePhList[0].sat.sAdj;
+              totalCap = primarySat * (effGreenCombined / estC);
+            } else {
+              // Protected + Permissive compound left turn
+              effGreenCombined = activePhList.reduce((s, x) => s + x.ph.gEff, 0);
+              totalCap = activePhList.reduce((s, x) => s + x.sat.sAdj * (x.ph.gEff / estC), 0);
+              primarySat = totalCap / Math.max(0.02, effGreenCombined / estC);
+            }
+          }
+
+          const gRatio = Math.min(0.96, Math.max(0.01, effGreenCombined / estC));
+          const X = totalCap > 0 ? qDesign / totalCap : 99;
+          const yFlowRatio = qDesign / primarySat;
+
+          // HCM 2010 Delay d = d1 + d2
+          const d1 = (0.5 * estC * Math.pow(1 - gRatio, 2)) / Math.max(0.02, 1 - Math.min(1.0, X) * gRatio);
+          const T_hr = 0.25, k = 0.50, I_up = 1.0;
+          const d2 = 900 * T_hr * ((X - 1) + Math.sqrt(Math.pow(X - 1, 2) + (8 * k * I_up * Math.min(X, 3.0)) / Math.max(10, totalCap * T_hr)));
+          const delay = d1 + d2;
+
+          //LOS determination (HCM 2010: if X > 1.0 -> LOS F)
+          const los = getLOS(delay, X);
+
+          // Queue lengths per lane (veh/lane and meters)
+          const rEff = Math.max(0, estC - effGreenCombined);
+          const qPerLaneSec = (lg.q / lg.lanes) / 3600;
+          const sPerLaneSec = (primarySat / lg.lanes) / 3600;
+          const Qr = qPerLaneSec * rEff; // vehicles accumulated at end of red
+          let Nmax;
+          if (X < 0.99) {
+            Nmax = (qPerLaneSec * rEff) / Math.max(0.06, 1 - Math.min(0.94, qPerLaneSec / Math.max(0.05, sPerLaneSec)));
+          } else {
+            const overflowVeh = Math.max(0, (qDesign - totalCap) * 0.25) / lg.lanes;
+            Nmax = Qr / 0.25 * 0.4 + Qr + overflowVeh;
+          }
+          const spacePerVeh = 6.1 + 0.06 * st.approaches[lg.dir].hvPct;
+          const queueMeters = Nmax * spacePerVeh;
+          const bayRecommendedMeters = Math.ceil((queueMeters * 1.35) / 5) * 5; // ~95th percentile storage length
+
+          const isCritical = phases.some(ph => ph.critGroupId === lg.id);
+          const phaseLabels = activePhList.map(x => x.ph.id).join('+');
+
+          laneGroupResults.push({
+            ...lg,
+            phaseLabels,
+            ltModeLabel: lg.pLT > 0
+              ? (activePhList.length > 1 && !activePhList.some(x => x.ag.continuesNext)
+                  ? 'Prot+Perm'
+                  : (activePhList[0].ag.ltMode === 'prot' ? 'Protegido' : 'Permisivo'))
+              : '—',
+            qDesign,
+            sAdj: primarySat,
+            factors: factorsUsed,
+            y: yFlowRatio,
+            isCritical,
+            gEff: effGreenCombined,
+            gRatio,
+            cap: totalCap,
+            X,
+            d1,
+            d2,
+            delay,
+            los,
+            Qr,
+            Nmax,
+            queueMeters,
+            bayRecommendedMeters
+          });
+        });
+      });
+
+      // 4. Aggregate by Approach & Entire Intersection
+      const approachSummary = {};
+      DIRS.forEach(d => {
+        const lgs = laneGroupResults.filter(x => x.dir === d);
+        if (!st.approaches[d].active || lgs.length === 0) {
+          approachSummary[d] = { active: st.approaches[d].active, qTot: 0, delay: 0, maxX: 0, maxQueueM: 0, los: 'A' };
+          return;
+        }
+        const qTot = lgs.reduce((s, x) => s + x.q, 0);
+        const wDelay = qTot > 0 ? lgs.reduce((s, x) => s + x.delay * x.q, 0) / qTot : 0;
+        const maxX = Math.max(...lgs.map(x => x.X));
+        const maxQueueM = Math.max(...lgs.map(x => x.queueMeters));
+        approachSummary[d] = {
+          active: true,
+          qTot,
+          delay: wDelay,
+          maxX,
+          maxQueueM,
+          los: getLOS(wDelay, maxX)
+        };
+      });
+
+      const totalFlow = laneGroupResults.reduce((s, x) => s + x.q, 0);
+      const avgDelay = totalFlow > 0 ? laneGroupResults.reduce((s, x) => s + x.delay * x.q, 0) / totalFlow : 0;
+      const maxX = laneGroupResults.length > 0 ? Math.max(...laneGroupResults.map(x => x.X)) : 0;
+      const overallLOS = getLOS(avgDelay, maxX);
+      const hasSevereSafety = safetyFlags.some(f => f.severe);
+      const hasSoftSafety = safetyFlags.length > 0;
+
+      // Composite ranking score for selecting the true optimal plan
+      let rankPenalty = avgDelay;
+      if (hasSevereSafety) rankPenalty += 50000;
+      if (maxX >= 1.0) rankPenalty += 10000 + (maxX - 1.0) * 8000;
+      else if (maxX > 0.93) rankPenalty += (maxX - 0.93) * 400;
+      if (hasSoftSafety) rankPenalty += 18; // Prefer protected phase if warrants warn and delay is similar
+
+      return {
+        plan,
+        phases,
+        C: estC,
+        L: L_total,
+        sumIntergreens,
+        Y: Y_sum,
+        rawCo_Webster,
+        rawC_Xc,
+        laneGroups: laneGroupResults,
+        approachSummary,
+        totalFlow,
+        avgDelay,
+        maxX,
+        overallLOS,
+        safetyFlags,
+        hasSevereSafety,
+        rankPenalty
+      };
+    }
+
+    function getLOS(delay, X = 0) {
+      if (X > 1.0) return 'F';
+      if (delay <= 10) return 'A';
+      if (delay <= 20) return 'B';
+      if (delay <= 35) return 'C';
+      if (delay <= 55) return 'D';
+      if (delay <= 80) return 'E';
+      return 'F';
+    }
+
+    // Master Solver for a given state (without recursive alternatives)
+    function solveCore(st) {
+      const autoW = computeAutoWidths(st);
+      const { groupsByDir, geomWarnings } = buildLaneGroups(st);
+      const candidates = generateCandidatePlans(st, groupsByDir);
+      const evaluated = candidates.map(pl => evaluatePhasePlan(pl, st, groupsByDir, autoW));
+      evaluated.sort((a, b) => a.rankPenalty - b.rankPenalty);
+
+      let chosen = evaluated[0];
+      if (st.params.forcedPlanId && st.params.forcedPlanId !== 'auto') {
+        const found = evaluated.find(e => e.plan.id === st.params.forcedPlanId);
+        if (found) chosen = found;
+      }
+
+      return { chosen, evaluated, autoW, geomWarnings };
+    }
+
+    /* =========================================================================
+       4. QUANTITATIVE INFRASTRUCTURE & OPERATIONAL DIAGNOSTIC ENGINE
+       ========================================================================= */
+    function evaluateInfrastructureAlternatives(st, baseSolve) {
+      const base = baseSolve.chosen;
+      const proposals = [];
+
+      function testVariant(code, title, category, rationale, mutatorFn) {
+        const clone = deepClone(st);
+        clone.params.forcedPlanId = 'auto';
+        clone.params.forcedCycle = 0;
+        const changed = mutatorFn(clone);
+        if (!changed) return;
+        const res = solveCore(clone).chosen;
+        const delayDiff = base.avgDelay - res.avgDelay;
+        const xDiff = base.maxX - res.maxX;
+        if (delayDiff > 1.2 || xDiff > 0.03) {
+          proposals.push({
+            code,
+            title,
+            category,
+            rationale,
+            newState: clone,
+            planTitle: res.plan.title,
+            C: res.C,
+            Y: res.Y,
+            maxX: res.maxX,
+            avgDelay: res.avgDelay,
+            los: res.overallLOS,
+            solvesCapacity: res.maxX <= 0.92 && res.overallLOS !== 'F'
+          });
+        }
+      }
+
+      // 1. Add Exclusive Left-Turn Bays (nL = 1) where shared lanes have vL >= 50
+      const sharedLTDirs = DIRS.filter(d => st.approaches[d].active && st.approaches[d].nL === 0 && st.approaches[d].vL >= 50);
+      if (sharedLTDirs.length > 0) {
+        testVariant(
+          'add_lt_bays',
+          `Construir bahía exclusiva de giro izquierdo en ${sharedLTDirs.map(d => DIR_META[d].label).join(', ')}`,
+          'Rediseño Geométrico Menor',
+          'Segrega los vehículos que esperan brecha para girar a la izquierda, evitando el bloqueo de los carriles directos y habilitando fases protegidas eficientes.',
+          (c) => {
+            sharedLTDirs.forEach(d => { c.approaches[d].nL = 1; });
+            return true;
+          }
+        );
+      }
+
+      // 2. Upgrade to Dual Left-Turn Bays (nL = 2) if an existing LT bay has X > 0.85 or vL >= 260
+      const heavyExclLT = DIRS.filter(d => {
+        const a = st.approaches[d];
+        if (!a.active || a.nL !== 1 || a.vL < 220) return false;
+        const lg = base.laneGroups.find(g => g.id === `${d}_L`);
+        return lg && lg.X > 0.82;
+      });
+      if (heavyExclLT.length > 0) {
+        testVariant(
+          'dual_lt_bays',
+          `Ampliar a doble bahía de giro izquierdo protegido en ${heavyExclLT.map(d => DIR_META[d].label).join(', ')}`,
+          'Ampliación de Bahías',
+          'Duplica la tasa de descarga del giro izquierdo durante la fase protegida, acortando el tiempo requerido por la flecha verde y liberando ciclo para los flujos directos.',
+          (c) => {
+            heavyExclLT.forEach(d => { c.approaches[d].nL = 2; });
+            return true;
+          }
+        );
+      }
+
+      // 3. Eliminate Curb Parking & Segregate Bus Stops
+      const frictionDirs = DIRS.filter(d => st.approaches[d].active && (st.approaches[d].parking || st.approaches[d].buses >= 6));
+      if (frictionDirs.length > 0) {
+        testVariant(
+          'clear_friction',
+          `Prohibir estacionamiento lateral y segregar paradas de bus (${frictionDirs.map(d => DIR_META[d].label).join(', ')})`,
+          'Gestión Operativa Vial (Bajo Costo)',
+          'Elimina la fricción lateral por maniobras de parqueo y detención de buses sobre el carril externo, recuperando flujo de saturación inmediato sin obra pesada.',
+          (c) => {
+            frictionDirs.forEach(d => {
+              c.approaches[d].parking = false;
+              c.approaches[d].buses = 0;
+            });
+            return true;
+          }
+        );
+      }
+
+      // 4. Prohibit Left Turns (Redirect via Jug-handle / Oreja de Manzana / Retorno)
+      const activeLTDirs = DIRS.filter(d => st.approaches[d].active && st.approaches[d].vL >= 60);
+      if (activeLTDirs.length > 0 && (base.maxX > 0.80 || base.phases.length >= 3)) {
+        testVariant(
+          'ban_lt_loop',
+          'Prohibir giros izquierdos a nivel y canalizarlos mediante orejas de manzana / retornos',
+          'Gestión de Movimientos y Fases',
+          'Permite operar la intersección en solo 2 fases limpias sin oposición ni tiempos perdidos adicionales de entreverde, maximizando la capacidad directa.',
+          (c) => {
+            activeLTDirs.forEach(d => {
+              // ~70% shifts to through + loop, ~30% shifts to right turn + U-turn
+              c.approaches[d].vT += Math.round(c.approaches[d].vL * 0.55);
+              c.approaches[d].vR += Math.round(c.approaches[d].vL * 0.45);
+              c.approaches[d].vL = 0;
+              c.approaches[d].nL = 0;
+            });
+            return true;
+          }
+        );
+      }
+
+      // 5. Exclusive Right-Turn Channelization Lane (Isleta canalizadora)
+      const sharedRTDirs = DIRS.filter(d => st.approaches[d].active && st.approaches[d].nR === 0 && st.approaches[d].vR >= 120);
+      if (sharedRTDirs.length > 0) {
+        testVariant(
+          'add_rt_lanes',
+          `Canalizar giro derecho exclusivo con isleta en ${sharedRTDirs.map(d => DIR_META[d].label).join(', ')}`,
+          'Canalización Geométrica',
+          'Extrae el volumen de giro derecho de los carriles directos compartidos, reduciendo la razón de flujo crítico de la fase.',
+          (c) => {
+            sharedRTDirs.forEach(d => { c.approaches[d].nR = 1; });
+            return true;
+          }
+        );
+      }
+
+      // 6. Add +1 Through Lane on the Most Critical Axis (or all critical approaches)
+      const critDirs = DIRS.filter(d => {
+        if (!st.approaches[d].active) return false;
+        return base.approachSummary[d]?.maxX > 0.82;
+      });
+      const dirsToWiden = critDirs.length > 0 ? critDirs : DIRS.filter(d => st.approaches[d].active);
+      testVariant(
+        'widen_1lane',
+        `Ampliación vial (+1 carril directo) en accesos críticos (${dirsToWiden.map(d => d).join(', ')})`,
+        'Ampliación de Infraestructura Calzada',
+        'Incrementa directamente la oferta física de flujo de saturación (s = s0 · N), reduciendo la relación volumen/capacidad en los accesos estrangulados.',
+        (c) => {
+          dirsToWiden.forEach(d => { c.approaches[d].nT = Math.min(6, c.approaches[d].nT + 1); });
+          return true;
+        }
+      );
+
+      // 7. Comprehensive At-Grade Upgrade Package (Bays + Widen + Clear Friction)
+      if (base.maxX > 0.88 || base.overallLOS === 'E' || base.overallLOS === 'F') {
+        testVariant(
+          'full_at_grade',
+          'Remodelación Integral a Nivel (Bahías GI + 1 Carril Adicional + Cero Estacionamiento)',
+          'Proyecto Integral a Nivel',
+          'Combina segregación de giros, eliminación de fricción lateral y ampliación de carriles para llevar la intersección a su máxima capacidad superficial posible.',
+          (c) => {
+            DIRS.forEach(d => {
+              const a = c.approaches[d];
+              if (!a.active) return;
+              if (a.vL >= 60 && a.nL === 0) a.nL = 1;
+              if (a.vR >= 140 && a.nR === 0) a.nR = 1;
+              if (base.approachSummary[d]?.maxX > 0.80) a.nT = Math.min(6, a.nT + 1);
+              a.parking = false;
+              a.buses = 0;
+            });
+            return true;
+          }
+        );
+      }
+
+      // 8. Grade Separation (Paso a Desnivel / Deprimido o Elevado) when demand is arterial/oversaturated
+      const flowNS = (st.approaches.N.active ? st.approaches.N.vT : 0) + (st.approaches.S.active ? st.approaches.S.vT : 0);
+      const flowEW = (st.approaches.E.active ? st.approaches.E.vT : 0) + (st.approaches.W.active ? st.approaches.W.vT : 0);
+      const domAxis = flowNS >= flowEW ? ['N', 'S'] : ['E', 'W'];
+      const domAxisName = flowNS >= flowEW ? 'Norte–Sur' : 'Este–Oeste';
+
+      if (base.maxX > 0.90 || base.Y > 0.82 || base.overallLOS === 'E' || base.overallLOS === 'F') {
+        testVariant(
+          'grade_sep',
+          `Paso a Desnivel (Deprimido / Puente Vehicular) en Eje ${domAxisName} + Semáforo a Nivel para Giros`,
+          'Infraestructura Mayor (Intercambiador)',
+          `Cuando la demanda supera la reserva de una intersección a nivel o no existe espacio urbano para ensanchar más carriles, segregar el 85% del flujo directo ${domAxisName} a desnivel descarga radicalmente el semáforo superficial.`,
+          (c) => {
+            domAxis.forEach(d => {
+              if (!c.approaches[d].active) return;
+              c.approaches[d].vT = Math.round(c.approaches[d].vT * 0.15); // local frontage road traffic only
+              c.approaches[d].nT = Math.max(1, c.approaches[d].nT - 1);
+              if (c.approaches[d].vL >= 60 && c.approaches[d].nL === 0) c.approaches[d].nL = 1;
+            });
+            return true;
+          }
+        );
+      }
+
+      // Sort: solutions that achieve undersaturation first, then lowest delay
+      proposals.sort((a, b) => {
+        if (a.solvesCapacity !== b.solvesCapacity) return a.solvesCapacity ? -1 : 1;
+        return a.avgDelay - b.avgDelay;
+      });
+
+      let statusLevel = 'ok';
+      let headline = '✅ El diseño semafórico óptimo ABASTECE satisfactoriamente la demanda actual.';
+      let detail = `Opera en Nivel de Servicio ${base.overallLOS} con demora media de ${base.avgDelay.toFixed(1)} s/veh y grado de saturación máximo X = ${base.maxX.toFixed(2)} (reserva de capacidad disponible: ${Math.max(0, Math.round((1 - base.maxX) * 100))}%).`;
+
+      if (base.maxX >= 1.0 || base.Y >= 0.98 || base.overallLOS === 'F') {
+        statusLevel = 'crit';
+        headline = '🚨 EL SEMÁFORO NO ABASTECE POR SÍ SOLO CON LA GEOMETRÍA ACTUAL (Intersección Sobresaturada — NDS F).';
+        detail = `Incluso optimizando fases y ciclo (${base.plan.title}, C = ${base.C} s), la suma de flujos críticos es Y = ${base.Y.toFixed(3)} y el grado de saturación alcanza X = ${base.maxX.toFixed(2)} (> 1.00), generando colas crecientes y demora de ${base.avgDelay.toFixed(1)} s/veh. Es indispensable modificar la infraestructura u operación vial.`;
+      } else if (base.maxX > 0.88 || base.overallLOS === 'E') {
+        statusLevel = 'warn';
+        headline = `⚠️ El semáforo abastece al límite de su capacidad (NDS ${base.overallLOS}, X_máx = ${base.maxX.toFixed(2)}).`;
+        detail = `Cualquier fluctuación en la demanda o incidente saturará la intersección (${base.avgDelay.toFixed(1)} s/veh). Se recomienda implementar una mejora geométrica u operativa de las evaluadas abajo.`;
+      } else if (base.overallLOS === 'D') {
+        statusLevel = 'warn';
+        headline = `ℹ️ El semáforo abastece en condición aceptable urbana (NDS D, X_máx = ${base.maxX.toFixed(2)}).`;
+        detail = `La intersección no presenta falla de capacidad (${base.avgDelay.toFixed(1)} s/veh), aunque existen alternativas viales opcionales si se desea elevar el Nivel de Servicio a B o C.`;
+      }
+
+      return { statusLevel, headline, detail, proposals };
+    }
+
+    /* =========================================================================
+       5. VISUAL RENDERERS: SVG BLUEPRINT, PHASE CARDS, TIMING CHART & TABLES
+       ========================================================================= */
+
+    function renderIntersectionSVG(solveRes, st) {
+      const ch = solveRes.chosen;
+      const autoW = solveRes.autoW;
+      const app = st.approaches;
+
+      const S = 420;
+      const C = S / 2;
+      const roadHalfNS = 52;
+      const roadHalfEW = 52;
+
+      const losColors = { A: '#16a34a', B: '#65a30d', C: '#ca8a04', D: '#ea580c', E: '#dc2626', F: '#dc2626' };
+
+      let svg = `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:380px;height:auto;border-radius:9px;background:#0a1220;border:1px solid #1e293b;">`;
+
+      // Corner blocks / sidewalks
+      svg += `<rect x="0" y="0" width="${S}" height="${S}" fill="#0c1627"/>`;
+
+      // Active Road Legs
+      if (app.N.active) svg += `<rect x="${C - roadHalfNS}" y="0" width="${roadHalfNS * 2}" height="${C + roadHalfEW}" fill="#1e293b"/>`;
+      if (app.S.active) svg += `<rect x="${C - roadHalfNS}" y="${C - roadHalfEW}" width="${roadHalfNS * 2}" height="${C + roadHalfEW}" fill="#1e293b"/>`;
+      if (app.W.active) svg += `<rect x="0" y="${C - roadHalfEW}" width="${C + roadHalfNS}" height="${roadHalfEW * 2}" fill="#1e293b"/>`;
+      if (app.E.active) svg += `<rect x="${C - roadHalfNS}" y="${C - roadHalfEW}" width="${C + roadHalfNS}" height="${roadHalfEW * 2}" fill="#1e293b"/>`;
+
+      // Center box
+      svg += `<rect x="${C - roadHalfNS}" y="${C - roadHalfEW}" width="${roadHalfNS * 2}" height="${roadHalfEW * 2}" fill="#243247"/>`;
+
+      // Double yellow centerlines on two-way axes
+      if (app.N.active && app.S.active) {
+        svg += `<line x1="${C}" y1="8" x2="${C}" y2="${C - roadHalfEW - 14}" stroke="#f59e0b" stroke-width="2" />`;
+        svg += `<line x1="${C}" y1="${C + roadHalfEW + 14}" x2="${C}" y2="${S - 8}" stroke="#f59e0b" stroke-width="2" />`;
+      }
+      if (app.E.active && app.W.active) {
+        svg += `<line x1="8" y1="${C}" x2="${C - roadHalfNS - 14}" y2="${C}" stroke="#f59e0b" stroke-width="2" />`;
+        svg += `<line x1="${C + roadHalfNS + 14}" y1="${C}" x2="${S - 8}" y2="${C}" stroke="#f59e0b" stroke-width="2" />`;
+      }
+
+      // Zebra Crosswalks & Stop Bars
+      const drawZebra = (x, y, w, h, horiz, pedV) => {
+        const stripes = 6;
+        let z = '';
+        for (let i = 0; i < stripes; i++) {
+          if (horiz) {
+            const sx = x + 4 + i * ((w - 8) / stripes);
+            z += `<rect x="${sx}" y="${y}" width="5" height="${h}" fill="rgba(226,232,240,0.42)" rx="1"/>`;
+          } else {
+            const sy = y + 4 + i * ((h - 8) / stripes);
+            z += `<rect x="${x}" y="${sy}" width="${w}" height="5" fill="rgba(226,232,240,0.42)" rx="1"/>`;
+          }
+        }
+        return z;
+      };
+
+      if (app.N.active) {
+        svg += drawZebra(C - roadHalfNS, C - roadHalfEW - 11, roadHalfNS * 2, 9, true, app.N.pedVol);
+        svg += `<line x1="${C - roadHalfNS + 2}" y1="${C - roadHalfEW - 14}" x2="${app.S.active ? C - 1 : C + roadHalfNS - 2}" y2="${C - roadHalfEW - 14}" stroke="#ffffff" stroke-width="3"/>`;
+      }
+      if (app.S.active) {
+        svg += drawZebra(C - roadHalfNS, C + roadHalfEW + 2, roadHalfNS * 2, 9, true, app.S.pedVol);
+        svg += `<line x1="${app.N.active ? C + 1 : C - roadHalfNS + 2}" y1="${C + roadHalfEW + 14}" x2="${C + roadHalfNS - 2}" y2="${C + roadHalfEW + 14}" stroke="#ffffff" stroke-width="3"/>`;
+      }
+      if (app.W.active) {
+        svg += drawZebra(C - roadHalfNS - 11, C - roadHalfEW, 9, roadHalfEW * 2, false, app.W.pedVol);
+        svg += `<line x1="${C - roadHalfNS - 14}" y1="${app.E.active ? C + 1 : C - roadHalfEW + 2}" x2="${C - roadHalfNS - 14}" y2="${C + roadHalfEW - 2}" stroke="#ffffff" stroke-width="3"/>`;
+      }
+      if (app.E.active) {
+        svg += drawZebra(C + roadHalfNS + 2, C - roadHalfEW, 9, roadHalfEW * 2, false, app.E.pedVol);
+        svg += `<line x1="${C + roadHalfNS + 14}" y1="${C - roadHalfEW + 2}" x2="${C + roadHalfNS + 14}" y2="${app.W.active ? C - 1 : C + roadHalfEW - 2}" stroke="#ffffff" stroke-width="3"/>`;
+      }
+
+      // Approach Volume, Lanes & LOS Callout Pills
+      const drawApproachCallout = (dir, bx, by) => {
+        const a = app[dir];
+        if (!a.active) return '';
+        const sum = ch.approachSummary[dir];
+        const col = losColors[sum.los] || '#3b82f6';
+        const lanesStr = `${a.nL ? a.nL + 'GI+' : ''}${a.nT}D${a.nR ? '+' + a.nR + 'GD' : ''}`;
+        return `
+          <g transform="translate(${bx}, ${by})">
+            <rect x="-64" y="-26" width="128" height="52" rx="7" fill="rgba(15,23,42,0.93)" stroke="${DIR_META[dir].color}" stroke-width="1.4"/>
+            <text x="-56" y="-11" fill="#f8fafc" font-size="10" font-weight="800">${dir}: ${a.name.slice(0, 12)}</text>
+            <rect x="38" y="-21" width="20" height="16" rx="4" fill="${col}"/>
+            <text x="48" y="-10" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">${sum.los}</text>
+            <text x="-56" y="4" fill="#94a3b8" font-size="9.2" font-family="Consolas,monospace">GI:${a.vL} D:${a.vT} GD:${a.vR}</text>
+            <text x="-56" y="17" fill="#38bdf8" font-size="9" font-family="Consolas,monospace">${lanesStr} | X:${sum.maxX.toFixed(2)} | 🚶${a.pedVol}</text>
+          </g>
+        `;
+      };
+
+      svg += drawApproachCallout('N', C - 78, 42);
+      svg += drawApproachCallout('S', C + 78, S - 42);
+      svg += drawApproachCallout('W', 72, C + 86);
+      svg += drawApproachCallout('E', S - 72, C - 86);
+
+      // Street Width Dimension Labels in Center
+      svg += `
+        <text x="${C}" y="${C - 4}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="700">W_NS=${autoW.widthStreetNS}m</text>
+        <text x="${C}" y="${C + 9}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="700">W_EO=${autoW.widthStreetEW}m</text>
+      `;
+
+      // Compass N
+      svg += `
+        <g transform="translate(${S - 24}, 24)">
+          <circle cx="0" cy="0" r="13" fill="#0f172a" stroke="#334155"/>
+          <path d="M0,-8 L4,5 L0,2 L-4,5 Z" fill="#ef4444"/>
+          <text x="0" y="-9" text-anchor="middle" fill="#f8fafc" font-size="6.5" font-weight="800">N</text>
+        </g>
+      `;
+
+      svg += `</svg>`;
+      document.getElementById('svgIntersectionBox').innerHTML = svg;
+    }
+
+    // Mini SVG diagram for a single phase card showing Protected vs Permissive arrows & Pedestrian crossings
+    function buildMiniPhaseSVG(ph, allGroupsMap) {
+      const S = 116;
+      const C = 58;
+      let svg = `<svg viewBox="0 0 ${S} ${S}" width="112" height="112">`;
+      svg += `<rect x="0" y="0" width="${S}" height="${S}" rx="6" fill="#09111f"/>`;
+      svg += `<rect x="${C - 18}" y="0" width="36" height="${S}" fill="#1e293b"/>`;
+      svg += `<rect x="0" y="${C - 18}" width="${S}" height="36" fill="#1e293b"/>`;
+
+      // Arrow helper rotated around center (base arrow enters from TOP = North going South)
+      const rotMap = { N: 0, E: 90, S: 180, W: 270 };
+
+      svg += `<defs>
+        <marker id="ahProt" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+          <path d="M0,0 L5,2.5 L0,5 Z" fill="#22c55e"/>
+        </marker>
+        <marker id="ahPerm" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+          <path d="M0,0 L5,2.5 L0,5 Z" fill="#eab308"/>
+        </marker>
+      </defs>`;
+
+      // Pedestrian active crossings (cyan dashed lines)
+      if (ph.isPedScramble) {
+        svg += `<line x1="26" y1="26" x2="90" y2="90" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3"/>`;
+        svg += `<line x1="90" y1="26" x2="26" y2="90" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3"/>`;
+      }
+      ph.pedAxisServed.forEach(pd => {
+        if (pd === 'N') svg += `<line x1="${C - 17}" y1="${C - 22}" x2="${C + 17}" y2="${C - 22}" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="3,2"/>`;
+        if (pd === 'S') svg += `<line x1="${C - 17}" y1="${C + 22}" x2="${C + 17}" y2="${C + 22}" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="3,2"/>`;
+        if (pd === 'W') svg += `<line x1="${C - 22}" y1="${C - 17}" x2="${C - 22}" y2="${C + 17}" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="3,2"/>`;
+        if (pd === 'E') svg += `<line x1="${C + 22}" y1="${C - 17}" x2="${C + 22}" y2="${C + 17}" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="3,2"/>`;
+      });
+
+      // Draw active vehicular movements
+      ph.activeGroups.forEach(ag => {
+        const lg = allGroupsMap[ag.lgId];
+        if (!lg) return;
+        const rot = rotMap[lg.dir];
+        const isPermLT = ag.ltMode === 'perm';
+
+        svg += `<g transform="rotate(${rot}, ${C}, ${C})">`;
+        // Through movement (from top y=10 down to y=96 on x = C - 6)
+        if (lg.qT > 0) {
+          svg += `<line x1="${C - 6}" y1="10" x2="${C - 6}" y2="96" stroke="#22c55e" stroke-width="2.8" marker-end="url(#ahProt)"/>`;
+        }
+        // Right turn (from top x = C - 12 curving to left x = 14, y = C - 10)
+        if (lg.qR > 0) {
+          svg += `<path d="M ${C - 12} 10 L ${C - 12} ${C - 16} Q ${C - 12} ${C - 10} ${C - 18} ${C - 10} L 16 ${C - 10}" fill="none" stroke="#22c55e" stroke-width="2.2" marker-end="url(#ahProt)"/>`;
+        }
+        // Left turn (from top x = C - 2 curving to right x = 98, y = C + 6)
+        if (lg.qL > 0) {
+          const col = isPermLT ? '#eab308' : '#22c55e';
+          const dash = isPermLT ? 'stroke-dasharray="3.5,2.5"' : '';
+          const mk = isPermLT ? 'url(#ahPerm)' : 'url(#ahProt)';
+          svg += `<path d="M ${C - 2} 10 L ${C - 2} ${C - 2} Q ${C - 2} ${C + 6} ${C + 8} ${C + 6} L 98 ${C + 6}" fill="none" stroke="${col}" stroke-width="2.5" ${dash} marker-end="${mk}"/>`;
+        }
+        svg += `</g>`;
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderPhaseCards(chosen, st) {
+      const allGroupsMap = {};
+      chosen.laneGroups.forEach(lg => { allGroupsMap[lg.id] = lg; });
+
+      document.getElementById('phaseSummaryTag').textContent =
+        `${chosen.phases.length} fases • Ciclo C = ${chosen.C} s • Suma entreverdes = ${chosen.sumIntergreens} s`;
+
+      const html = chosen.phases.map(ph => {
+        const svg = buildMiniPhaseSVG(ph, allGroupsMap);
+        const pct = ((ph.G + ph.I) / chosen.C * 100).toFixed(0);
+        const pedInfo = ph.pedWalk > 0
+          ? `<div style="font-size:10.5px;color:var(--accent);font-weight:700;">🚶 Camine ${ph.pedWalk}s + Despeje ${ph.pedFDW}s ${ph.pedGovernsMin ? '(Rige G_mín)' : '✓'}</div>`
+          : `<div style="font-size:10.5px;color:var(--text-dim);">Sin cruce peatonal paralelo</div>`;
+
+        return `
+          <div class="phase-card">
+            <div>
+              <div class="phase-head">
+                <span style="font-weight:900;font-size:13px;color:var(--primary);">${ph.id}</span>
+                <span class="mono" style="font-size:11px;color:var(--text-muted);">${pct}% del ciclo</span>
+              </div>
+              <div style="font-size:11.5px;font-weight:700;margin:5px 0 7px;min-height:32px;">${ph.tag}</div>
+              <div class="phase-svg-wrap">${svg}</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div class="phase-times">
+                <div class="pt-box pt-g" title="Verde Real programado en controlador">G = ${ph.G}s</div>
+                <div class="pt-box pt-a" title="Intervalo Amarillo">A = ${ph.A}s</div>
+                <div class="pt-box pt-r" title="Intervalo Todo Rojo">TR = ${ph.TR}s</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);" class="mono">
+                <span>g_ef = ${ph.gEff}s</span>
+                <span>y_crít = ${ph.yCrit.toFixed(3)}</span>
+              </div>
+              ${pedInfo}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('phaseCardsBox').innerHTML = html;
+    }
+
+    function renderTimingChart(chosen, st) {
+      const C = chosen.C;
+      let cursor = 0;
+      const phaseWindows = chosen.phases.map(ph => {
+        const start = cursor;
+        const endG = +(start + ph.G).toFixed(2);
+        const endA = +(endG + ph.A).toFixed(2);
+        const endTR = +(endA + ph.TR).toFixed(2);
+        cursor = endTR;
+        return { ph, start, endG, endA, endTR };
+      });
+
+      // Ruler ticks
+      let ticksHtml = `<div class="timing-row" style="margin-bottom:4px;"><div class="timing-label" style="color:var(--text-muted);">Escala de Tiempo (s)</div><div style="position:relative;height:18px;font-size:10px;color:var(--text-muted);" class="mono">`;
+      const step = C <= 70 ? 10 : (C <= 140 ? 15 : 20);
+      for (let t = 0; t <= C; t += step) {
+        const leftPct = (t / C) * 100;
+        ticksHtml += `<span style="position:absolute;left:${Math.min(97, leftPct)}%;transform:translateX(-30%);">${t}s</span>`;
+      }
+      ticksHtml += `<span style="position:absolute;right:0;">${C}s</span></div><div class="mono" style="font-size:10.5px;text-align:right;color:var(--text-muted);">Inicio → Fin</div></div>`;
+
+      // Vehicular & Scramble phase rows
+      const rowsHtml = phaseWindows.map(w => {
+        const ph = w.ph;
+        const preRedPct = (w.start / C) * 100;
+        const gPct = (ph.G / C) * 100;
+        const aPct = (ph.A / C) * 100;
+        const trPct = (ph.TR / C) * 100;
+        const postRedPct = Math.max(0, 100 - preRedPct - gPct - aPct - trPct);
+
+        let pedSubRow = '';
+        if (ph.pedWalk > 0) {
+          const walkDur = Math.min(ph.G, ph.pedWalk);
+          const fdwDur = Math.min(ph.G + ph.A - walkDur, ph.pedFDW);
+          const remAfterPed = Math.max(0, C - w.start - walkDur - fdwDur);
+          pedSubRow = `
+            <div class="timing-row" style="opacity:0.92;">
+              <div class="timing-label" style="padding-left:12px;color:var(--accent);font-weight:600;">↳ 🚶 Peatón ${ph.id} (${ph.pedAxisServed.join('+')})</div>
+              <div class="timing-track" style="height:20px;">
+                ${preRedPct > 0 ? `<div class="t-seg t-red" style="width:${preRedPct}%"></div>` : ''}
+                <div class="t-seg t-walk" style="width:${(walkDur / C) * 100}%" title="Camine: ${walkDur}s">${walkDur >= 5 ? `W ${walkDur}s` : ''}</div>
+                <div class="t-seg t-fdw" style="width:${(fdwDur / C) * 100}%" title="Destello No Camine (Despeje): ${fdwDur}s">${fdwDur >= 5 ? `FDW ${fdwDur}s` : ''}</div>
+                ${remAfterPed > 0 ? `<div class="t-seg t-red" style="width:${(remAfterPed / C) * 100}%"></div>` : ''}
+              </div>
+              <div class="mono" style="font-size:10.5px;text-align:right;color:var(--accent);">${w.start}s → ${+(w.start + walkDur + fdwDur).toFixed(1)}s</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="timing-row">
+            <div class="timing-label" title="${ph.id}: ${ph.tag}">${ph.id}: ${ph.tag}</div>
+            <div class="timing-track">
+              ${preRedPct > 0 ? `<div class="t-seg t-red" style="width:${preRedPct}%">${w.start >= 10 ? `R` : ''}</div>` : ''}
+              <div class="t-seg t-green" style="width:${gPct}%" title="Verde Real G = ${ph.G} s">${ph.G >= 5 ? `G=${ph.G}s` : ph.G}</div>
+              ${ph.A > 0 ? `<div class="t-seg t-amber" style="width:${aPct}%" title="Amarillo A = ${ph.A} s">${ph.A >= 3 ? `${ph.A}s` : ''}</div>` : ''}
+              ${ph.TR > 0 ? `<div class="t-seg t-allred" style="width:${trPct}%" title="Todo Rojo TR = ${ph.TR} s">${ph.TR >= 2.5 ? `${ph.TR}s` : ''}</div>` : ''}
+              ${postRedPct > 0.1 ? `<div class="t-seg t-red" style="width:${postRedPct}%">R</div>` : ''}
+            </div>
+            <div class="mono" style="font-size:11px;text-align:right;font-weight:700;">${w.start}s → ${w.endTR}s</div>
+          </div>
+          ${pedSubRow}
+        `;
+      }).join('');
+
+      document.getElementById('timingChartBox').innerHTML = ticksHtml + rowsHtml;
+
+      // Controller Programming & Turn Bay Storage Table
+      let tStart = 0;
+      const rowsTable = chosen.phases.map(ph => {
+        const ini = tStart;
+        const fin = +(tStart + ph.G + ph.I).toFixed(1);
+        tStart = fin;
+        return `
+          <tr>
+            <td class="txt-left"><strong>${ph.id}</strong> — ${ph.tag}</td>
+            <td class="mono">${ini} s</td>
+            <td class="mono" style="color:var(--ok);font-weight:800;">${ph.G} s</td>
+            <td class="mono" style="color:var(--warn);font-weight:700;">${ph.A} s</td>
+            <td class="mono" style="color:var(--danger);font-weight:700;">${ph.TR} s</td>
+            <td class="mono">${ph.R} s</td>
+            <td class="mono">${ph.gEff} s</td>
+            <td class="mono">${ph.li} s</td>
+            <td class="txt-left">${ph.pedWalk > 0 ? `Camine ${ph.pedWalk}s + FDW ${ph.pedFDW}s (L=${ph.maxPedCrossLen.toFixed(1)}m)` : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const exclBays = chosen.laneGroups.filter(g => g.groupType === 'L' || g.groupType === 'R');
+      const bayNote = exclBays.length > 0
+        ? `<div style="margin-top:10px;padding:9px 12px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border);font-size:12px;">
+             <strong>📏 Longitud Mínima de Almacenamiento Recomendada para Bahías Exclusivas (Percentil 95):</strong>
+             <span class="mono" style="margin-left:6px;">
+               ${exclBays.map(b => `${b.shortLabel}: <strong>${Math.max(15, b.bayRecommendedMeters)} m</strong> (cola máx ${b.queueMeters.toFixed(1)} m/carril)`).join(' &bull; ')}
+             </span>
+           </div>`
+        : '';
+
+      document.getElementById('controllerTableBox').innerHTML = `
+        <table class="eng-table">
+          <thead>
+            <tr>
+              <th class="txt-left">Fase Semafórica</th>
+              <th>Inicio</th>
+              <th>Verde Real (G)</th>
+              <th>Amarillo (A)</th>
+              <th>Todo Rojo (TR)</th>
+              <th>Rojo Real (R)</th>
+              <th>Verde Efec. (g)</th>
+              <th>Pérdida (li)</th>
+              <th class="txt-left">Programación Peatonal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsTable}
+            <tr class="subtot-row">
+              <td class="txt-left">TOTAL CICLO SEMAFÓRICO (C = ${chosen.C} s)</td>
+              <td>—</td>
+              <td class="mono">${+chosen.phases.reduce((s, x) => s + x.G, 0).toFixed(1)} s</td>
+              <td class="mono">${+chosen.phases.reduce((s, x) => s + x.A, 0).toFixed(1)} s</td>
+              <td class="mono">${+chosen.phases.reduce((s, x) => s + x.TR, 0).toFixed(1)} s</td>
+              <td>—</td>
+              <td class="mono">${+chosen.phases.reduce((s, x) => s + x.gEff, 0).toFixed(1)} s</td>
+              <td class="mono">L = ${chosen.L} s</td>
+              <td class="txt-left">Cierre exacto verificado (100%)</td>
+            </tr>
+          </tbody>
+        </table>
+        ${bayNote}
+      `;
+    }
+
+    function renderLOSTable(chosen, st) {
+      let bodyRows = '';
+      DIRS.forEach(d => {
+        const lgs = chosen.laneGroups.filter(g => g.dir === d);
+        if (!st.approaches[d].active || lgs.length === 0) return;
+
+        lgs.forEach(g => {
+          const xColor = g.X > 1.0 ? 'var(--danger)' : (g.X > 0.85 ? 'var(--warn)' : 'var(--ok)');
+          bodyRows += `
+            <tr class="${g.isCritical ? 'crit-row' : ''}">
+              <td class="txt-left">
+                ${g.isCritical ? '<span title="Movimiento Crítico" style="color:var(--warn);font-weight:900;">★ </span>' : ''}
+                <strong>${g.shortLabel}</strong>
+                <span style="color:var(--text-muted);font-size:11px;">(${g.lanes}c • ${g.phaseLabels} • ${g.ltModeLabel})</span>
+              </td>
+              <td class="mono">${Math.round(g.vRaw)}</td>
+              <td class="mono">${Math.round(g.qDesign)}</td>
+              <td class="mono">${Math.round(g.sAdj)}</td>
+              <td class="mono" style="font-weight:${g.isCritical ? '800' : '500'};">${g.y.toFixed(3)}</td>
+              <td class="mono">${g.gEff.toFixed(1)}s (${(g.gRatio * 100).toFixed(0)}%)</td>
+              <td class="mono">${Math.round(g.cap)}</td>
+              <td class="mono" style="color:${xColor};font-weight:800;">${g.X.toFixed(2)}</td>
+              <td class="mono">${g.d1.toFixed(1)}</td>
+              <td class="mono">${g.d2.toFixed(1)}</td>
+              <td class="mono" style="font-weight:800;">${g.delay.toFixed(1)} s</td>
+              <td class="mono">${g.Nmax.toFixed(1)} veh (${g.queueMeters.toFixed(0)} m)</td>
+              <td><span class="los-badge los-sm los-${g.los}">${g.los}</span></td>
+            </tr>
+          `;
+        });
+
+        const asum = chosen.approachSummary[d];
+        bodyRows += `
+          <tr class="subtot-row">
+            <td class="txt-left">Subtotal ${DIR_META[d].label} (${st.approaches[d].name})</td>
+            <td class="mono">—</td>
+            <td class="mono">${Math.round(asum.qTot)}</td>
+            <td colspan="4" class="txt-left" style="color:var(--text-muted);font-weight:600;">Ponderado del acceso</td>
+            <td class="mono">${asum.maxX.toFixed(2)}</td>
+            <td colspan="2"></td>
+            <td class="mono">${asum.delay.toFixed(1)} s/veh</td>
+            <td class="mono">Máx ${asum.maxQueueM.toFixed(0)} m</td>
+            <td><span class="los-badge los-sm los-${asum.los}">${asum.los}</span></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById('losTableBox').innerHTML = `
+        <table class="eng-table">
+          <thead>
+            <tr>
+              <th class="txt-left">Grupo de Carriles (Acceso / Mov.)</th>
+              <th>VHMD</th>
+              <th>q Diseño</th>
+              <th>Flujo Sat. (s)</th>
+              <th>Razón y=q/s</th>
+              <th>Verde Ef. (g/C)</th>
+              <th>Capacidad (c)</th>
+              <th>Grado X (v/c)</th>
+              <th>d1 Unif</th>
+              <th>d2 Incr</th>
+              <th>Demora Total</th>
+              <th>Cola Máx / Carril</th>
+              <th>NDS</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows}
+            <tr class="subtot-row" style="font-size:13px;">
+              <td class="txt-left">DESEMPEÑO GLOBAL DE LA INTERSECCIÓN</td>
+              <td>—</td>
+              <td class="mono">${Math.round(chosen.totalFlow)} veh/h</td>
+              <td>—</td>
+              <td class="mono">Y = ${chosen.Y.toFixed(3)}</td>
+              <td class="mono">C = ${chosen.C} s</td>
+              <td>—</td>
+              <td class="mono">X_máx = ${chosen.maxX.toFixed(2)}</td>
+              <td colspan="2"></td>
+              <td class="mono">${chosen.avgDelay.toFixed(1)} s/veh</td>
+              <td>—</td>
+              <td><span class="los-badge los-sm los-${chosen.overallLOS}">${chosen.overallLOS}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAlternativesAndPlans(solveRes, infraDiag, st) {
+      const ch = solveRes.chosen;
+
+      // 1. Diagnostic Banner at top of dashboard
+      const bannerEl = document.getElementById('diagBanner');
+      bannerEl.className = `diag-banner diag-${infraDiag.statusLevel}`;
+      const safetyWarnHtml = ch.safetyFlags.length > 0
+        ? `<div style="margin-top:5px;font-size:11.5px;color:var(--warn);">⚠️ <strong>Nota de Seguridad Vial:</strong> ${ch.safetyFlags.map(f => f.msg).join(' | ')}</div>`
+        : '';
+
+      const quickAltBtn = (infraDiag.statusLevel !== 'ok' && infraDiag.proposals.length > 0)
+        ? `<button class="btn btn-primary" onclick="switchOutTab('alt')">🛠️ Ver ${infraDiag.proposals.length} Soluciones Viales Evaluadas →</button>`
+        : `<button class="btn" onclick="switchOutTab('alt')">🔍 Explorar Alternativas y Planes (${solveRes.evaluated.length})</button>`;
+
+      bannerEl.innerHTML = `
+        <div style="flex:1;min-width:260px;">
+          <div style="font-weight:800;font-size:13.5px;">${infraDiag.headline}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${infraDiag.detail}</div>
+          ${safetyWarnHtml}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">${quickAltBtn}</div>
+      `;
+
+      // 2. Detailed Infrastructure Alternatives Cards
+      let altHtml = `
+        <div class="sec-note" style="margin-bottom:12px;">
+          <strong>${infraDiag.headline}</strong><br>${infraDiag.detail}
+        </div>
+      `;
+
+      if (infraDiag.proposals.length === 0) {
+        altHtml += `<p style="color:var(--text-muted);font-size:12.5px;">La configuración vial actual ya opera en condiciones óptimas sin cuellos de botella geométricos relevantes.</p>`;
+      } else {
+        altHtml += `<div class="alt-grid">` + infraDiag.proposals.map((alt, idx) => `
+          <div class="alt-card ${idx === 0 ? 'best-alt' : ''}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--primary-soft);color:var(--primary);">${alt.category}</span>
+                <span class="los-badge los-sm los-${alt.los}">NDS ${alt.los}</span>
+              </div>
+              <div style="font-weight:800;font-size:13px;margin-bottom:5px;">${idx === 0 ? '🏆 Recomendación #1: ' : ''}${alt.title}</div>
+              <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">${alt.rationale}</p>
+            </div>
+            <div>
+              <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:7px;padding:7px 9px;font-size:11.5px;margin-bottom:8px;" class="mono">
+                <div>Nuevo Plan: <strong>${alt.planTitle}</strong> (C=${alt.C}s)</div>
+                <div style="margin-top:3px;">
+                  X_máx: <span style="color:var(--danger);text-decoration:line-through;">${ch.maxX.toFixed(2)}</span> → <strong style="color:var(--ok);">${alt.maxX.toFixed(2)}</strong>
+                  &nbsp;|&nbsp;
+                  Demora: <span style="text-decoration:line-through;">${ch.avgDelay.toFixed(1)}s</span> → <strong style="color:var(--ok);">${alt.avgDelay.toFixed(1)}s</strong>
+                </div>
+              </div>
+              <button class="btn ${idx === 0 ? 'btn-ok' : ''}" style="width:100%;" onclick="applyInfraProposal(${idx})">
+                ✨ Simular / Aplicar esta Modificación al Diseño
+              </button>
+            </div>
+          </div>
+        `).join('') + `</div>`;
+      }
+      document.getElementById('infraDiagnosticBox').innerHTML = altHtml;
+
+      // 3. Candidate Phase Plans Comparison Table + Update Forced Plan Selector
+      const selEl = document.getElementById('cfg-forcedPlanId');
+      const prevVal = st.params.forcedPlanId;
+      selEl.innerHTML = `<option value="auto">✨ Óptimo Automático</option>` +
+        solveRes.evaluated.map(ev => `<option value="${ev.plan.id}">${ev.plan.title} (d=${ev.avgDelay.toFixed(1)}s, NDS ${ev.overallLOS})</option>`).join('');
+      selEl.value = solveRes.evaluated.some(e => e.plan.id === prevVal) ? prevVal : 'auto';
+
+      const planRows = solveRes.evaluated.map((ev, i) => {
+        const isCurrent = ev.plan.id === ch.plan.id;
+        return `
+          <tr class="${isCurrent ? 'crit-row' : ''}">
+            <td class="txt-left">
+              ${i === 0 ? '🏆 ' : ''}<strong>${ev.plan.title}</strong>
+              ${ev.safetyFlags.length ? '<span title="' + ev.safetyFlags.map(f => f.msg).join(' ') + '" style="color:var(--warn);"> ⚠️</span>' : ''}
+            </td>
+            <td class="mono">${ev.plan.nPhases}</td>
+            <td class="mono">${ev.Y.toFixed(3)}</td>
+            <td class="mono">${ev.L} s</td>
+            <td class="mono">${ev.C} s</td>
+            <td class="mono" style="font-weight:700;color:${ev.maxX > 1 ? 'var(--danger)' : 'inherit'};">${ev.maxX.toFixed(2)}</td>
+            <td class="mono" style="font-weight:800;">${ev.avgDelay.toFixed(1)} s/veh</td>
+            <td><span class="los-badge los-sm los-${ev.overallLOS}">${ev.overallLOS}</span></td>
+            <td>
+              ${isCurrent
+                ? '<span style="font-size:11px;font-weight:800;color:var(--primary);">✓ Activo</span>'
+                : `<button class="btn btn-sm" onclick="selectPlanManual('${ev.plan.id}')">Usar Plan</button>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('candidatePlansBox').innerHTML = `
+        <table class="eng-table">
+          <thead>
+            <tr>
+              <th class="txt-left">Esquema de Fases Evaluado</th>
+              <th>N° Fases</th>
+              <th>Suma Y</th>
+              <th>Pérdida L</th>
+              <th>Ciclo C</th>
+              <th>X_máx (v/c)</th>
+              <th>Demora Media</th>
+              <th>NDS</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>${planRows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderStepByStepMath(solveRes, st) {
+      const ch = solveRes.chosen;
+      const p = st.params;
+      const autoW = solveRes.autoW;
+
+      const methodTitle = p.method === 'hcm_webster'
+        ? 'HCM 2010 + Ciclo Óptimo de Webster'
+        : (p.method === 'hcm_xc' ? `HCM 2010 por Grado de Saturación Objetivo (Xc = ${p.targetXc})` : 'Cal y Mayor & Cárdenas (Automóviles Directos Equivalentes ADE + Webster)');
+
+      // Step 1: Design Flow Rates & Saturation Flows
+      const step1Lines = ch.laneGroups.map(g => {
+        const a = st.approaches[g.dir];
+        const f = g.factors;
+        return `• ${g.shortLabel}: q = ${Math.round(g.vRaw)} / ${a.phf.toFixed(2)} = ${g.q.toFixed(1)} veh/h | ` +
+          (p.method === 'calymayor'
+            ? `q_ADE = ${g.qDesign.toFixed(1)} ADE/h | s = ${p.s0}×${g.lanes}×(${(f.fw * f.fg * f.fp * f.fbb * f.fa * f.fLU).toFixed(3)}) = ${Math.round(g.sAdj)} ADE/h`
+            : `s = ${p.s0}×${g.lanes} × fw(${f.fw.toFixed(2)}) × fHV(${f.fHV.toFixed(2)}) × fg(${f.fg.toFixed(2)}) × fp(${f.fp.toFixed(2)}) × fLU(${f.fLU.toFixed(2)}) × fRT(${f.fRT.toFixed(2)}) × fLT(${f.fLT.toFixed(2)}) = ${Math.round(g.sAdj)} veh/h`) +
+          `  ⇒  y = ${g.qDesign.toFixed(1)} / ${Math.round(g.sAdj)} = ${g.y.toFixed(4)}${g.isCritical ? '  [★ CRÍTICO]' : ''}`;
+      }).join('\n');
+
+      // Step 2: Intergreens & Lost Time
+      const step2Lines = ch.phases.map(ph => {
+        return `• ${ph.id} (${ph.tag}): Amarillo A = ${ph.A} s (cálculo base ${ph.rawA.toFixed(2)} s) | Todo Rojo TR = ${ph.TR} s (base ${ph.rawTR.toFixed(2)} s) | Entreverde I = ${ph.I} s | Tiempo perdido li = ${ph.isPedScramble ? ph.I : `${p.l1} + ${ph.I} - ${p.extGreen}`} = ${ph.li} s`;
+      }).join('\n');
+
+      // Step 3: Critical Flow Ratio & Optimal Cycle
+      const yTerms = ch.phases.filter(x => !x.isPedScramble).map(ph => `${ph.yCrit.toFixed(4)} (${ph.id})`).join(' + ');
+      const cMinTheo = ch.Y < 0.999 ? (ch.L / (1 - ch.Y)).toFixed(1) : '∞ (Y ≥ 1)';
+
+      // Step 4: Green Allocation & Pedestrian Check
+      const step4Lines = ch.phases.map(ph => {
+        const pedCheck = ph.pedWalk > 0
+          ? ` | Mínimo peatonal: Wp(${ph.pedWalk}s) + FDW(⌈${ph.maxPedCrossLen.toFixed(1)}/${p.pedSpeed}⌉=${ph.pedFDW}s) = ${ph.pedWalk + ph.pedFDW}s → ${ph.pedGovernsMin ? 'RIGE G_mín' : 'Cumple ✓'}`
+          : '';
+        return `• ${ph.id}: g_ef = ${ph.gEff} s  ⇒  Verde Real G = g_ef - I + li = ${ph.G} s | Rojo R = ${ch.C} - ${ph.G} - ${ph.A} = ${ph.R} s${pedCheck}`;
+      }).join('\n');
+
+      // Step 5: Delays & LOS
+      const step5Lines = ch.laneGroups.map(g => {
+        return `• ${g.shortLabel}: c = ${Math.round(g.sAdj)} × (${g.gEff}/${ch.C}) = ${Math.round(g.cap)} veh/h | X = v/c = ${g.X.toFixed(3)} | d1 = ${g.d1.toFixed(1)} s + d2 = ${g.d2.toFixed(1)} s = ${g.delay.toFixed(1)} s/veh (NDS ${g.los}) | Cola máx = ${g.Nmax.toFixed(1)} veh/c (${g.queueMeters.toFixed(1)} m)`;
+      }).join('\n');
+
+      document.getElementById('stepByStepBox').innerHTML = `
+        <div class="math-step">
+          <h4>Paso 1: Tasas de Flujo de Diseño (q = VHMD / FHMD), Flujo de Saturación (s) y Razones (y = q / s)</h4>
+          <p style="font-size:12px;color:var(--text-muted);">Metodología activa: <strong>${methodTitle}</strong>. Plan seleccionado: <strong>${ch.plan.title}</strong>.</p>
+          <pre class="formula-box">${step1Lines}</pre>
+        </div>
+
+        <div class="math-step">
+          <h4>Paso 2: Cálculo de Seguridad de Entreverdes (A = tpr + v / 2(a ± gG), TR = (W + Lv) / v) y Tiempo Perdido (L)</h4>
+          <pre class="formula-box">${step2Lines}\n⇒ Tiempo Perdido Total por Ciclo: L = ∑ li = ${ch.L} s   (Suma de entreverdes ∑ Ii = ${ch.sumIntergreens} s)</pre>
+        </div>
+
+        <div class="math-step">
+          <h4>Paso 3: Suma de Razones Críticas (Y) y Cálculo del Tiempo de Ciclo Óptimo (C)</h4>
+          <pre class="formula-box">Y = ∑ y_crít,i = ${yTerms} = ${ch.Y.toFixed(4)}
+Ciclo mínimo teórico límite (X = 1.0):  C_mín = L / (1 - Y) = ${ch.L} / (1 - ${ch.Y.toFixed(4)}) = ${cMinTheo} s
+Ciclo óptimo de Webster:                C_o = (1.5·L + 5) / (1 - Y) = (1.5×${ch.L} + 5) / (1 - ${ch.Y.toFixed(4)}) = ${ch.rawCo_Webster.toFixed(2)} s
+Ciclo por saturación objetivo (Xc=${p.targetXc}): C_Xc = (L·Xc) / (Xc - Y) = ${ch.rawC_Xc.toFixed(2)} s
+⇒ CICLO DE DISEÑO ADOPTADO (respetando restricciones prácticas [${p.cMin}s, ${p.cMax}s] y mínimos peatonales): C = ${ch.C} s</pre>
+        </div>
+
+        <div class="math-step">
+          <h4>Paso 4: Reparto de Tiempos Verdes Efectivos (gi), Verdes Reales (Gi) y Verificación Peatonal</h4>
+          <pre class="formula-box">Verde efectivo total disponible: g_total = C - L = ${ch.C} - ${ch.L} = ${(ch.C - ch.L).toFixed(2)} s\n${step4Lines}</pre>
+        </div>
+
+        <div class="math-step">
+          <h4>Paso 5: Capacidad (c), Grado de Saturación (X), Colas y Demora HCM (d = d1 + d2)</h4>
+          <pre class="formula-box">${step5Lines}
+⇒ Demora Promedio Ponderada de la Intersección: d_I = ∑(d_j · q_j) / ∑ q_j = ${ch.avgDelay.toFixed(2)} s/veh  ⇒  NIVEL DE SERVICIO GENERAL: ${ch.overallLOS}</pre>
+        </div>
+      `;
+    }
+
+    function updateKPIs(solveRes, infraDiag, st) {
+      const ch = solveRes.chosen;
+      document.getElementById('kpiPlanName').textContent = `${ch.phases.length} Fases`;
+      document.getElementById('kpiPlanSub').textContent = ch.plan.title.replace(/^\d+\s+Fases:\s*/, '');
+      document.getElementById('kpiCycle').textContent = `${ch.C} s`;
+      document.getElementById('kpiLostTime').textContent = `Pérdida L = ${ch.L}s | Co = ${Math.min(999, ch.rawCo_Webster).toFixed(1)}s`;
+
+      const xEl = document.getElementById('kpiMaxX');
+      xEl.textContent = `X = ${ch.maxX.toFixed(2)}`;
+      xEl.style.color = ch.maxX >= 1.0 ? 'var(--danger)' : (ch.maxX > 0.85 ? 'var(--warn)' : 'var(--ok)');
+      document.getElementById('kpiCritY').textContent = `Suma crítica Y = ${ch.Y.toFixed(3)}`;
+
+      document.getElementById('kpiDelay').textContent = `${ch.avgDelay.toFixed(1)} s/veh`;
+      const losEl = document.getElementById('kpiLOSBadge');
+      losEl.textContent = ch.overallLOS;
+      losEl.className = `los-badge los-${ch.overallLOS}`;
+
+      const stPill = document.getElementById('kpiStatusPill');
+      const stSub = document.getElementById('kpiStatusSub');
+      if (infraDiag.statusLevel === 'crit') {
+        stPill.textContent = '🚨 No Abastece';
+        stPill.style.color = 'var(--danger)';
+        stSub.textContent = 'Requiere mejora vial';
+      } else if (infraDiag.statusLevel === 'warn') {
+        stPill.textContent = '⚠️ Al Límite';
+        stPill.style.color = 'var(--warn)';
+        stSub.textContent = `Reserva ${Math.max(0, Math.round((1 - ch.maxX) * 100))}%`;
+      } else {
+        stPill.textContent = '✅ Abastece Óptimo';
+        stPill.style.color = 'var(--ok)';
+        stSub.textContent = `Reserva ${Math.max(0, Math.round((1 - ch.maxX) * 100))}%`;
+      }
+    }
+
+    function runFullDesign() {
+      state.projectName = document.getElementById('projectNameInput').value || 'Intersección Semaforizada';
+      const solveRes = solveCore(state);
+      const infraDiag = evaluateInfrastructureAlternatives(state, solveRes);
+      currentDesign = { solveRes, infraDiag };
+
+      updateKPIs(solveRes, infraDiag, state);
+      renderIntersectionSVG(solveRes, state);
+      renderPhaseCards(solveRes.chosen, state);
+      renderTimingChart(solveRes.chosen, state);
+      renderLOSTable(solveRes.chosen, state);
+      renderAlternativesAndPlans(solveRes, infraDiag, state);
+      renderStepByStepMath(solveRes, state);
+    }
+
+    /* =========================================================================
+       6. UI NAVIGATION, MODALS, PRESETS & INTERACTIONS
+       ========================================================================= */
+    const WIZ_ORDER = ['vol', 'geom', 'ped', 'cfg'];
+    const WIZ_NAMES = { vol: 'Volúmenes', geom: 'Geometría', ped: 'Peatones', cfg: 'Método' };
+    let curWizIdx = 0;
+
+    function switchWizTab(tabId) {
+      curWizIdx = Math.max(0, WIZ_ORDER.indexOf(tabId));
+      document.querySelectorAll('.wiz-tab').forEach(b => b.classList.toggle('active', b.dataset.wtab === tabId));
+      document.querySelectorAll('.wpanel').forEach(p => p.classList.toggle('active', p.id === `wpanel-${tabId}`));
+      document.getElementById('wizStepIndicator').textContent = `Paso ${curWizIdx + 1} de 4`;
+      document.getElementById('btnWizPrev').disabled = curWizIdx === 0;
+      const nextBtn = document.getElementById('btnWizNext');
+      if (curWizIdx < 3) {
+        nextBtn.textContent = `Siguiente: ${WIZ_NAMES[WIZ_ORDER[curWizIdx + 1]]} →`;
+      } else {
+        nextBtn.textContent = '⚡ Ver Diseño Óptimo';
+      }
+    }
+
+    function stepWiz(delta) {
+      const next = curWizIdx + delta;
+      if (next >= 0 && next < WIZ_ORDER.length) {
+        switchWizTab(WIZ_ORDER[next]);
+      } else if (next >= WIZ_ORDER.length) {
+        switchOutTab('design');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function switchOutTab(tabId) {
+      document.querySelectorAll('.out-tab').forEach(b => b.classList.toggle('active', b.dataset.otab === tabId));
+      document.querySelectorAll('.opanel').forEach(p => p.classList.toggle('active', p.id === `opanel-${tabId}`));
+    }
+
+    function selectPlanManual(planId) {
+      state.params.forcedPlanId = planId;
+      document.getElementById('cfg-forcedPlanId').value = planId;
+      runFullDesign();
+      switchOutTab('design');
+    }
+
+    function applyInfraProposal(idx) {
+      if (!currentDesign || !currentDesign.infraDiag.proposals[idx]) return;
+      undoSnapshot = deepClone(state);
+      state = deepClone(currentDesign.infraDiag.proposals[idx].newState);
+      document.getElementById('btnUndoInfra').style.display = 'inline-flex';
+      populateFormsFromState();
+      runFullDesign();
+      switchOutTab('design');
+    }
+
+    function undoInfraChange() {
+      if (!undoSnapshot) return;
+      state = deepClone(undoSnapshot);
+      undoSnapshot = null;
+      document.getElementById('btnUndoInfra').style.display = 'none';
+      populateFormsFromState();
+      runFullDesign();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('btnThemeToggle').textContent = isLight ? '🌙 Modo Oscuro' : '☀️ Modo Claro';
+    }
+
+    // PHF 15-min Modal
+    function openPHFModal() {
+      document.getElementById('phfModal').classList.add('open');
+      calcModalPHF();
+    }
+    function closePHFModal() {
+      document.getElementById('phfModal').classList.remove('open');
+    }
+    function calcModalPHF() {
+      const v = [1, 2, 3, 4].map(i => Math.max(0, +document.getElementById(`m15-${i}`).value || 0));
+      const vhmd = v.reduce((a, b) => a + b, 0);
+      const vmax = Math.max(...v, 1);
+      const phf = Math.min(1, Math.max(0.25, vhmd / (4 * vmax)));
+      const qMax = vhmd / phf;
+      document.getElementById('m15Result').innerHTML =
+        `VHMD = ${vhmd} veh/h &nbsp;|&nbsp; V15_máx = ${vmax} veh<br>` +
+        `<strong>FHMD = ${vhmd} / (4 × ${vmax}) = ${phf.toFixed(3)}</strong> &nbsp;|&nbsp; q = ${Math.round(qMax)} veh/h`;
+      return phf;
+    }
+    function applyModalPHF() {
+      const phf = +calcModalPHF().toFixed(2);
+      const tgt = document.getElementById('m15Target').value;
+      if (tgt === 'ALL') DIRS.forEach(d => { state.approaches[d].phf = phf; });
+      else state.approaches[tgt].phf = phf;
+      populateFormsFromState();
+      runFullDesign();
+      closePHFModal();
+    }
+
+    // Event Listeners & Boot
+    document.getElementById('projectNameInput').addEventListener('input', () => {
+      state.projectName = document.getElementById('projectNameInput').value;
+    });
+
+    document.getElementById('presetSelect').addEventListener('change', (e) => {
+      const key = e.target.value;
+      if (key && PRESETS[key]) {
+        undoSnapshot = null;
+        document.getElementById('btnUndoInfra').style.display = 'none';
+        state = PRESETS[key]();
+        populateFormsFromState();
+        runFullDesign();
+      }
+      e.target.value = '';
+    });
+
+    const urlPreset = new URLSearchParams(window.location.search).get('preset');
+    if (urlPreset && PRESETS[urlPreset]) {
+      state = PRESETS[urlPreset]();
+    }
+
+    buildInputForms();
+    populateFormsFromState();
+    switchWizTab('vol');
+    runFullDesign();
+  </script>
+</body>
+</html>
